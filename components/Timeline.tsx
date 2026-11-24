@@ -55,7 +55,7 @@ export function Timeline({ items }: TimelineProps) {
                 aria-label={`Jump to experience ${i + 1}`}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i === activeIndex
-                    ? "w-6 bg-emerald-500 shadow-[0_0_8px_#10B981]"
+                    ? "w-6 bg-emerald-500 shadow-[0_0_8px_#F97316]"
                     : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-white/20 dark:hover:bg-white/40"
                 }`}
               />
@@ -68,7 +68,7 @@ export function Timeline({ items }: TimelineProps) {
               type="button"
               onClick={handlePrev}
               aria-label="Previous experience card"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-md backdrop-blur-md transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#071914]/90 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-md backdrop-blur-md transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#0c0817]/90 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 active:scale-95"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -76,7 +76,7 @@ export function Timeline({ items }: TimelineProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next experience card"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-md backdrop-blur-md transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#071914]/90 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-700 shadow-md backdrop-blur-md transition-all hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#0c0817]/90 dark:text-slate-200 dark:hover:border-emerald-400 dark:hover:bg-emerald-500/20 dark:hover:text-emerald-300 active:scale-95"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -120,7 +120,7 @@ export function Timeline({ items }: TimelineProps) {
                 if (info.offset.x < -60) handleNext();
                 else if (info.offset.x > 60) handlePrev();
               }}
-              className={`relative [grid-area:1/1] self-start cursor-grab active:cursor-grabbing rounded-3xl border border-slate-200/80 bg-white/95 p-6 sm:p-8 md:p-9 shadow-xl backdrop-blur-xl transition-colors duration-300 dark:border-emerald-500/25 dark:bg-[#081a14]/95 dark:shadow-[0_16px_50px_rgba(4,13,10,0.6)] ${
+              className={`relative [grid-area:1/1] self-start cursor-grab active:cursor-grabbing rounded-3xl border border-slate-200/80 bg-white/95 p-6 sm:p-8 md:p-9 shadow-xl backdrop-blur-xl transition-colors duration-300 dark:border-emerald-500/25 dark:bg-[#0e0a16]/95 dark:shadow-[0_16px_50px_rgba(6,4,10,0.6)] ${
                 !isActive ? "pointer-events-none" : ""
               }`}
             >

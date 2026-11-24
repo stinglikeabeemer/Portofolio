@@ -1,32 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
-    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#062419"/>
-      <stop offset="50%" stop-color="#0B192C"/>
-      <stop offset="100%" stop-color="#141E46"/>
-    </linearGradient>
+    <radialGradient id="bg" cx="78%" cy="8%" r="95%">
+      <stop offset="0%" stop-color="#2a1608"/><stop offset="45%" stop-color="#0d0812"/><stop offset="100%" stop-color="#050308"/>
+    </radialGradient>
+    <radialGradient id="scr" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#170d12"/><stop offset="70%" stop-color="#0b0710"/><stop offset="100%" stop-color="#040205"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity="0.45"/></pattern>
+    <filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feFlood flood-color="#f97316" flood-opacity="0.55"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="screenClip"><rect x="70" y="56" width="660" height="318" rx="22"/></clipPath>
   </defs>
-  <rect width="800" height="450" rx="24" fill="url(#bg5)"/>
-  <circle cx="680" cy="100" r="190" fill="#10B981" fill-opacity="0.14"/>
-  <rect x="48" y="44" width="704" height="362" rx="18" fill="#0B0F19" fill-opacity="0.76" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="84" y="96" fill="#34D399" font-family="monospace" font-size="14" font-weight="700">SET-AIS // SOFTWARE ENGINEERING TECHNOLOGY ALUMNI INFORMATION SYSTEM</text>
-  <text x="84" y="142" fill="#F8FAFC" font-family="sans-serif" font-size="30" font-weight="800">Laravel 12 + React 19 + Inertia.js SPA</text>
-  
-  <rect x="84" y="182" width="195" height="110" rx="14" fill="#062E20" stroke="#10B981" stroke-width="1.5"/>
-  <text x="106" y="218" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">FULL-STACK SPA</text>
-  <text x="106" y="246" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">React 19 + Inertia</text>
-  <text x="106" y="270" fill="#A7F3D0" font-family="monospace" font-size="12">Tailwind CSS &amp; UI</text>
-  
-  <rect x="304" y="182" width="195" height="110" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="1.5"/>
-  <text x="326" y="218" fill="#7DD3FC" font-family="monospace" font-size="13" font-weight="700">SECURITY &amp; RBAC</text>
-  <text x="326" y="246" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">PII Privacy Protection</text>
-  <text x="326" y="270" fill="#BAE6FD" font-family="monospace" font-size="12">Rate-Limited &amp; XSS Clean</text>
-  
-  <rect x="524" y="182" width="192" height="110" rx="14" fill="#2E1065" stroke="#A855F7" stroke-width="1.5"/>
-  <text x="546" y="218" fill="#D8B4FE" font-family="monospace" font-size="13" font-weight="700">OPTIMIZED DB</text>
-  <text x="546" y="246" fill="#F8FAFC" font-family="sans-serif" font-size="15" font-weight="700">Composite Indexing</text>
-  <text x="546" y="270" fill="#E9D5FF" font-family="monospace" font-size="12">Driver.js Onboarding</text>
-  
-  <text x="84" y="356" fill="#6EE7B7" font-family="monospace" font-size="13">SRS/SKPL Specs • Automated Verification • Laravel Excel &amp; DomPDF • PHPUnit Tests</text>
-</svg>
-
+  <rect width="800" height="450" rx="24" fill="url(#bg)"/>
+  <ellipse cx="400" cy="226" rx="330" ry="170" fill="#f97316" opacity="0.07" filter="url(#soft)"/>
+  <!-- monitor bezel -->
+  <rect x="38" y="26" width="724" height="398" rx="34" fill="#16111c" stroke="#2c2436" stroke-width="3"/>
+  <rect x="50" y="38" width="700" height="350" rx="28" fill="#0d0a12"/>
+  <rect x="70" y="56" width="660" height="318" rx="22" fill="url(#scr)"/>
+  <g clip-path="url(#screenClip)">
+    <text x="98" y="96" fill="#fb923c" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.0" font-weight="700" letter-spacing="0.5">&gt; SET-AIS // SOFTWARE ENGINEERING TECHNOLOGY ALUMNI SYSTEM</text>
+    <circle cx="648" cy="92" r="4" fill="#f97316"/><text x="658" y="96" fill="#fdba74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" opacity="0.8">ONLINE</text>
+    <text x="98" y="148" fill="#fff7ed" font-family="Arial, Helvetica, sans-serif" font-size="31.0" font-weight="800" filter="url(#glow)">Laravel 12 + React 19 + Inertia.js</text>
+    <rect x="98.0" y="178" width="190.7" height="104" rx="12" fill="#2a1305" fill-opacity="0.75" stroke="#fb923c" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect x="98.0" y="178" width="4" height="104" rx="2" fill="#fb923c" opacity="0.9"/>
+    <text x="116.0" y="208" fill="#fb923c" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.0" font-weight="700" letter-spacing="1">FULL-STACK SPA</text>
+    <text x="116.0" y="238" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="15.9" font-weight="700">React 19 + Inertia</text>
+    <text x="116.0" y="262" fill="#a8a29e" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5">Tailwind CSS &amp; UI</text>
+    <rect x="304.7" y="178" width="190.7" height="104" rx="12" fill="#1f0f2e" fill-opacity="0.75" stroke="#c084fc" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect x="304.7" y="178" width="4" height="104" rx="2" fill="#c084fc" opacity="0.9"/>
+    <text x="322.7" y="208" fill="#c084fc" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.0" font-weight="700" letter-spacing="1">SECURITY &amp; RBAC</text>
+    <text x="322.7" y="238" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="17.0" font-weight="700">PII Protection</text>
+    <text x="322.7" y="262" fill="#a8a29e" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5">Rate-Limit &amp; XSS Clean</text>
+    <rect x="511.3" y="178" width="190.7" height="104" rx="12" fill="#2a0d14" fill-opacity="0.75" stroke="#fb7185" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect x="511.3" y="178" width="4" height="104" rx="2" fill="#fb7185" opacity="0.9"/>
+    <text x="529.3" y="208" fill="#fb7185" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.0" font-weight="700" letter-spacing="1">OPTIMIZED DB</text>
+    <text x="529.3" y="238" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="15.9" font-weight="700">Composite Indexing</text>
+    <text x="529.3" y="262" fill="#a8a29e" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5">Driver.js Onboarding</text>
+    <text x="98" y="322" fill="#fdba74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.4" opacity="0.85">$ srs/skpl specs • automated verification • laravel excel &amp; dompdf • phpunit</text>
+    <rect x="676.9" y="311.5" width="7.4" height="12.4" fill="#fb923c"/>
+    <rect x="70" y="56" width="660" height="318" fill="url(#scan)"/>
+    <rect x="70" y="56" width="660" height="318" fill="url(#vig)"/>
+    <path d="M70 96 Q400.0 50 730 96 L730 56 L70 56 Z" fill="#fff" opacity="0.03"/>
+  </g>
+  <!-- bezel details -->
+  <text x="72" y="408" fill="#6b5f78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" letter-spacing="3">NIGHT SHIFT SYS · UNIT 06</text>
+  <circle cx="688" cy="404" r="6" fill="#2c2436" stroke="#3f3450"/><circle cx="712" cy="404" r="6" fill="#2c2436" stroke="#3f3450"/>
+  <circle cx="736" cy="404" r="3.5" fill="#f97316"/><circle cx="736" cy="404" r="8" fill="#f97316" opacity="0.25"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmZjg1ZGJhOS1lMTUzLTQ2NWItODExYS05MzJhNjhlZDQ0MDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBHpIVmzMogXxynsLIpiSpAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNzgwNjMzMC05NzBmLTQ2M2UtOTNlNi1jOGNhOTY4NGIyMzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSOGb29MfCKDuMbnOU68DOwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggHlTYAKgDrnmOvr53PSlW+x7QhAsb5ugVsWahg8ugbf+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOloBQwMaOiZON5vmhbtXcoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIugs8gSuJThpjXdiKxxEfVTsNBmA+oEPkEFMJ+yNTdYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRXKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZmODVkYmE5LWUxNTMtNDY1Yi04MTFhLTkzMmE2OGVkNDQwOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdjNjYxNjZmLWM4NmUtNDIzOC04ZWQxLWZhMzc5ZTJjOTZiYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAeVNgAqAOueY6+vnc9KVb7HtCECxvm6BWxZqGDy6Bt/6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZkDjSWUeSgD+brwzVbaHhx/V401RC7volrlVOdxNgmGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9PaiRi2ndQRD3PiY0yf9nIrY2Y8PZZBPFCXrU1RXVOx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBUimJ2SXc01ZpQfwzdzkSaLzE2tQuFZi5g59zixf1eI+h8hGh4zqDcdGaP39KykhbPqPlIipAFGi1jh+UF/RhE=</c2pa:manifest></metadata></svg>

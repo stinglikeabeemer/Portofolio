@@ -15,7 +15,7 @@ export function Footer() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="border-t border-slate-200/80 bg-white/70 backdrop-blur-md dark:border-emerald-500/15 dark:bg-[#040d0a]/90"
+      className="border-t border-slate-200/80 bg-white/70 backdrop-blur-md dark:border-emerald-500/15 dark:bg-[#060409]/90"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">

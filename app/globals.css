@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom pixel font. Drop the downloaded .ttf at public/fonts/nightshift.ttf;
+   until then the VT323 fallback from next/font is used. */
+@font-face {
+  font-family: "NightShiftPixel";
+  src: url("/fonts/nightshift.ttf") format("truetype");
+  font-display: swap;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,7 +18,7 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white dark:bg-[#061410] dark:text-slate-100;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-500 selection:text-white dark:bg-[#09060f] dark:text-slate-100;
     overflow-x: hidden;
     max-width: 100vw;
   }
@@ -24,7 +32,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #10b981;
+    outline: 2px solid #f97316;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -50,12 +58,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.35);
+  background: rgba(249, 115, 22, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.65);
+  background: rgba(249, 115, 22, 0.65);
 }
 
 /* Infinite Marquee Running Text Animation */
@@ -196,3 +204,160 @@
 }
 
 
+
+
+/* ============ NIGHT SHIFT HORROR THEME ============ */
+
+/* CRT overlay: scanlines + animated grain + vignette */
+.crt-overlay {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode: normal;
+}
+
+.crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  animation: grain 0.9s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 3%); }
+  100% { transform: translate(3%, -1%); }
+}
+
+/* Faulty neon / stage-light flicker */
+@keyframes neonFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(251, 146, 60, 0.9), 0 0 22px rgba(249, 115, 22, 0.65), 0 0 48px rgba(234, 88, 12, 0.45); }
+  20%, 24%, 55% { opacity: 0.45; text-shadow: none; }
+}
+
+.neon-flicker {
+  animation: neonFlicker 5.5s infinite;
+}
+
+@keyframes lightFlicker {
+  0%, 9%, 12%, 40%, 43%, 100% { opacity: 1; }
+  10%, 41% { opacity: 0.35; }
+  11% { opacity: 0.8; }
+  42% { opacity: 0.55; }
+}
+
+.light-flicker {
+  animation: lightFlicker 7s infinite;
+}
+
+/* Glowing animatronic eyes */
+@keyframes eyeFlicker {
+  0%, 46%, 50%, 92%, 100% { opacity: 1; }
+  48%, 94% { opacity: 0.2; }
+}
+
+.eye-flicker {
+  animation: eyeFlicker 4.2s infinite;
+}
+
+/* Floating dust in the spotlight */
+@keyframes dustDrift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { transform: translate3d(var(--dx, 20px), -140px, 0); opacity: 0; }
+}
+
+.dust-mote {
+  animation: dustDrift var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Mascot mask swap on the ID card: a short CRT glitch */
+@keyframes maskSwap {
+  0% { opacity: 0; transform: translateX(-6%) skewX(8deg); filter: hue-rotate(90deg) brightness(1.8); }
+  15% { opacity: 1; transform: translateX(5%) skewX(-6deg); }
+  30% { opacity: 0.4; transform: translateX(-3%); }
+  45% { opacity: 1; transform: translateX(2%); filter: none; }
+  100% { opacity: 1; transform: none; }
+}
+
+.mask-swap {
+  animation: maskSwap 0.45s steps(6) both;
+}
+
+/* Server-rack / arcade status LEDs */
+@keyframes ledBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.led-blink {
+  animation: ledBlink 1s steps(1) infinite;
+}
+
+/* Hero back-room ambience */
+@keyframes crewWalk {
+  0% { transform: translateX(-15vw); opacity: 0; }
+  4% { opacity: 0.65; }
+  44% { opacity: 0.65; }
+  48% { transform: translateX(110vw); opacity: 0; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+
+@keyframes crewWalkBack {
+  0% { transform: translateX(110vw); opacity: 0; }
+  4% { opacity: 0.55; }
+  44% { opacity: 0.55; }
+  48% { transform: translateX(-15vw); opacity: 0; }
+  100% { transform: translateX(-15vw); opacity: 0; }
+}
+
+.crew-walk {
+  animation: crewWalk 48s linear infinite;
+  animation-delay: 4s;
+}
+
+.crew-walk-late {
+  animation-name: crewWalkBack;
+  animation-delay: 28s;
+}
+
+@keyframes crewBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.crew-bob {
+  animation: crewBob 0.9s steps(2) infinite;
+}
+
+@keyframes fogDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8%); }
+}
+
+.fog-drift {
+  animation: fogDrift 30s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-walk {
+    display: none;
+  }
+  .crew-bob,
+  .led-blink,
+  .fog-drift,
+  .mask-swap,
+  .crt-overlay::after,
+  .neon-flicker,
+  .light-flicker,
+  .eye-flicker,
+  .dust-mote {
+    animation: none !important;
+  }
+}

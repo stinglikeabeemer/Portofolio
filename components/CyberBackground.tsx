@@ -112,7 +112,7 @@ export function CyberBackground() {
     }
 
     const colors = [
-      "rgba(16, 185, 129, ", // Emerald
+      "rgba(249, 115, 22, ", // Emerald
       "rgba(20, 184, 166, ", // Teal
       "rgba(6, 182, 212, ",  // Cyan
     ];
@@ -188,7 +188,7 @@ export function CyberBackground() {
         }
 
         ctx.font = `600 ${g.size}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
-        ctx.fillStyle = `rgba(16, 185, 129, ${g.alpha})`;
+        ctx.fillStyle = `rgba(249, 115, 22, ${g.alpha})`;
         ctx.fillText(g.text, g.x, g.y);
       }
 
@@ -202,7 +202,7 @@ export function CyberBackground() {
           if (dist < maxDistance) {
             const alpha = (1 - dist / maxDistance) * 0.2;
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
+            ctx.strokeStyle = `rgba(249, 115, 22, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -234,7 +234,7 @@ export function CyberBackground() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `${p.color}${p.baseAlpha})`;
-        ctx.shadowColor = "#10B981";
+        ctx.shadowColor = "#F97316";
         ctx.shadowBlur = 8;
         ctx.fill();
         ctx.shadowBlur = 0;
@@ -248,7 +248,7 @@ export function CyberBackground() {
           const pulseAlpha = Math.max(0, (1 - p.pulseRadius / 28) * 0.25);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.pulseRadius, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(16, 185, 129, ${pulseAlpha})`;
+          ctx.strokeStyle = `rgba(249, 115, 22, ${pulseAlpha})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -274,7 +274,7 @@ export function CyberBackground() {
         className="absolute inset-0 opacity-[0.45] dark:opacity-[0.28]"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(16, 185, 129, 0.22) 1.2px, transparent 1.2px)",
+            "radial-gradient(rgba(249, 115, 22, 0.22) 1.2px, transparent 1.2px)",
           backgroundSize: "36px 36px",
           maskImage:
             "linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)",
@@ -284,7 +284,7 @@ export function CyberBackground() {
       />
 
       {/* 2. Smooth Gradient Transition from Julian Hero to Body */}
-      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#061410] via-[#061410]/60 to-transparent pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#09060f] via-[#09060f]/60 to-transparent pointer-events-none" />
 
       {/* 3. Deep Ethereal Ambient Glow Blooms */}
       <div className="absolute -top-10 left-1/4 h-[550px] w-[550px] rounded-full bg-emerald-500/10 blur-[160px] pointer-events-none" />

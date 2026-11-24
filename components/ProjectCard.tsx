@@ -32,7 +32,7 @@ export function ProjectCard({
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{ y: -5 }}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 shadow-sm transition-all duration-300 hover:border-emerald-500/50 hover:shadow-xl dark:border-emerald-500/20 dark:bg-[#081a14]/90 dark:shadow-[0_10px_35px_rgba(4,13,10,0.5)] dark:hover:border-emerald-400/50 dark:hover:shadow-[0_16px_45px_-10px_rgba(16,185,129,0.3)] ${
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 shadow-sm transition-all duration-300 hover:border-emerald-500/50 hover:shadow-xl dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] dark:hover:border-emerald-400/50 dark:hover:shadow-[0_16px_45px_-10px_rgba(249,115,22,0.3)] ${
         featured ? "lg:col-span-2" : "lg:col-span-1"
       }`}
     >
@@ -46,8 +46,8 @@ export function ProjectCard({
           href={`/projects/${project.id}`}
           className={
             featured
-              ? "relative block aspect-[16/9] lg:aspect-auto lg:col-span-5 w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-200/60 bg-[#071914] dark:border-emerald-500/20 lg:h-full"
-              : "relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200/60 bg-[#071914] dark:border-emerald-500/20"
+              ? "relative block aspect-[16/9] lg:aspect-auto lg:col-span-5 w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-200/60 bg-[#0c0817] dark:border-emerald-500/20 lg:h-full"
+              : "relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200/60 bg-[#0c0817] dark:border-emerald-500/20"
           }
         >
           <Image
@@ -132,7 +132,7 @@ export function ProjectCard({
       </div>
 
       {/* Action Footer: Detail Arsitektur & Repository */}
-      <div className="flex items-center justify-between border-t border-slate-200/70 bg-slate-50/70 px-4 sm:px-6 md:px-7 py-3 sm:py-3.5 dark:border-emerald-500/15 dark:bg-[#05130e]/80">
+      <div className="flex items-center justify-between border-t border-slate-200/70 bg-slate-50/70 px-4 sm:px-6 md:px-7 py-3 sm:py-3.5 dark:border-emerald-500/15 dark:bg-[#08050d]/80">
         {project.githubUrl ? (
           <a
             href={project.githubUrl}

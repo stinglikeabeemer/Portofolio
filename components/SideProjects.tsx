@@ -166,12 +166,14 @@ export function SideProjects() {
             Side Projects
           </h3>
           <p className="max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400 md:text-right">
-            Work outside my backend focus — data engineering & ML, system analysis, GIS and augmented reality.
+            Work outside my backend focus — data engineering, machine learning and augmented reality.
           </p>
         </div>
       </motion.div>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 ${sideProjects.length >= 3 ? "lg:grid-cols-3" : ""}`}
+      >
         {sideProjects.map((project, idx) => {
           // On 2-column (tablet) layouts, stretch an odd last card so the grid never leaves a gap
           const isOddLast = sideProjects.length % 2 === 1 && idx === sideProjects.length - 1;
@@ -180,7 +182,7 @@ export function SideProjects() {
               key={project.id}
               project={project}
               index={idx}
-              className={isOddLast ? "md:col-span-2 lg:col-span-1" : ""}
+              className={isOddLast ? `md:col-span-2 ${sideProjects.length >= 3 ? "lg:col-span-1" : ""}` : ""}
             />
           );
         })}

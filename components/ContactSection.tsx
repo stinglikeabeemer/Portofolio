@@ -28,7 +28,7 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white/95 via-slate-50/90 to-emerald-50/30 p-5 sm:p-10 md:p-12 shadow-xl dark:border-emerald-500/20 dark:from-[#09221a]/95 dark:via-[#081a14]/95 dark:to-[#05130e]/95 dark:shadow-[0_12px_45px_rgba(4,13,10,0.5)] text-center"
+          className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white/95 via-slate-50/90 to-emerald-50/30 p-5 sm:p-10 md:p-12 shadow-xl dark:border-emerald-500/20 dark:from-[#130d1e]/95 dark:via-[#0e0a16]/95 dark:to-[#08050d]/95 dark:shadow-[0_12px_45px_rgba(6,4,10,0.5)] text-center"
         >
           {/* HUD Cyber Corner Accents */}
           <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-400/50 rounded-tl-3xl pointer-events-none" />
@@ -56,7 +56,7 @@ export function ContactSection() {
             {/* Email Card */}
             <a
               href={`mailto:${personal.email}`}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#05130e]/80 dark:hover:border-emerald-400"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#08050d]/80 dark:hover:border-emerald-400"
             >
               <div>
                 <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300">
@@ -79,7 +79,7 @@ export function ContactSection() {
               href={`https://wa.me/6289505142755`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#05130e]/80 dark:hover:border-emerald-400"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#08050d]/80 dark:hover:border-emerald-400"
             >
               <div>
                 <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-300">
@@ -102,7 +102,7 @@ export function ContactSection() {
               href={personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#05130e]/80 dark:hover:border-emerald-400"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-sm transition-all hover:border-emerald-500 hover:shadow-md dark:border-emerald-500/15 dark:bg-[#08050d]/80 dark:hover:border-emerald-400"
             >
               <div>
                 <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300">

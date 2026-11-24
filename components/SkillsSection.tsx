@@ -70,11 +70,11 @@ export function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.6, delay: groupIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`${colSpan} rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/90 dark:shadow-[0_10px_35px_rgba(4,13,10,0.5)] sm:p-8`}
+                className={`${colSpan} rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] sm:p-8`}
               >
                 <div className="mb-6 flex flex-col justify-between gap-2 border-b border-slate-200/70 pb-4 dark:border-emerald-500/15 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 dark:border-emerald-500/20 dark:bg-[#05130e]/80">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 dark:border-emerald-500/20 dark:bg-[#08050d]/80">
                       {getCategoryIcon(group.category)}
                     </div>
                     <div>
@@ -86,7 +86,7 @@ export function SkillsSection() {
                       </p>
                     </div>
                   </div>
-                  <span className="self-start rounded-full border border-slate-200 bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600 dark:border-emerald-500/25 dark:bg-[#05130e]/90 dark:text-emerald-300 sm:self-center">
+                  <span className="self-start rounded-full border border-slate-200 bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600 dark:border-emerald-500/25 dark:bg-[#08050d]/90 dark:text-emerald-300 sm:self-center">
                     {group.skills.length} Technologies
                   </span>
                 </div>

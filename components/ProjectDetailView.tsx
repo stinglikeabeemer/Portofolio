@@ -50,7 +50,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
   return (
     <div className="relative min-h-screen overflow-x-clip">
       {/* Sticky header with reading progress */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-emerald-500/15 dark:bg-[#061410]/80">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-emerald-500/15 dark:bg-[#09060f]/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/#projects"
@@ -160,7 +160,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
               transition={{ duration: 0.55, delay: 0.1, ease }}
               className="lg:col-span-5 lg:pt-8"
             >
-              <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/85 sm:p-6">
+              <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/85 sm:p-6">
                 <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                   {facts.map(({ icon: Icon, label, value }) => (
                     <div key={label} className="flex items-start gap-3">
@@ -198,10 +198,10 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease }}
-          className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/5 dark:border-emerald-500/20 dark:bg-[#071914] dark:shadow-black/40"
+          className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/5 dark:border-emerald-500/20 dark:bg-[#0c0817] dark:shadow-black/40"
         >
           {/* Window chrome */}
-          <div className="flex items-center gap-3 border-b border-slate-200/80 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-[#05130e]">
+          <div className="flex items-center gap-3 border-b border-slate-200/80 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-[#08050d]">
             <div className="flex gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -211,7 +211,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
               {project.id}/architecture.svg
             </span>
           </div>
-          <div className="bg-[#071914] p-3 sm:p-6 md:p-10">
+          <div className="bg-[#0c0817] p-3 sm:p-6 md:p-10">
             <div className="relative mx-auto aspect-[16/9] w-full max-w-4xl">
               <Image
                 src={project.image}
@@ -261,7 +261,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
           </section>
 
           <motion.aside {...reveal} className="lg:col-span-4">
-            <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/85 sm:p-6 lg:sticky lg:top-24">
+            <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/85 sm:p-6 lg:sticky lg:top-24">
               <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <Layers className="h-4 w-4 text-emerald-500" />
                 Tech Stack
@@ -273,7 +273,7 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
                 {project.techStack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-medium text-slate-700 dark:border-emerald-500/20 dark:bg-[#05130e] dark:text-emerald-200"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-medium text-slate-700 dark:border-emerald-500/20 dark:bg-[#08050d] dark:text-emerald-200"
                   >
                     {tech}
                   </li>
@@ -311,11 +311,11 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
               <Link
                 key={dir}
                 href={`/projects/${p.id}`}
-                className={`group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white/70 p-3 pr-5 transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-white/10 dark:bg-[#071914]/70 dark:hover:border-emerald-400 ${
+                className={`group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white/70 p-3 pr-5 transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg dark:border-white/10 dark:bg-[#0c0817]/70 dark:hover:border-emerald-400 ${
                   dir === "next" ? "sm:flex-row-reverse sm:pl-5 sm:pr-3 sm:text-right" : ""
                 }`}
               >
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-[#071914] sm:h-20 sm:w-32">
+                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-[#0c0817] sm:h-20 sm:w-32">
                   <Image src={p.image} alt="" fill sizes="128px" className="object-contain p-1" />
                 </div>
                 <div className="min-w-0 flex-1">

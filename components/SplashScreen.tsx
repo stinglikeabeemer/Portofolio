@@ -36,7 +36,7 @@ export function SplashScreen({ onFinish }: { onFinish?: () => void }) {
         setMounted(false);
         if (onFinish) onFinish();
       }}
-      className="splash-curtain fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#040d0a] overflow-hidden select-none"
+      className="splash-curtain fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#060409] overflow-hidden select-none"
     >
       {/* Ambient Ethereal Glow */}
       <div className="absolute h-96 w-96 rounded-full bg-emerald-500/20 blur-[130px] pointer-events-none" />
@@ -52,7 +52,7 @@ export function SplashScreen({ onFinish }: { onFinish?: () => void }) {
             xmlns="http://www.w3.org/2000/svg"
           >
             <path d="M16 4L28 26H22L16 14.5L10 26H4L16 4Z" fill="white" />
-            <polygon points="16,19 13,25 19,25" fill="#34D399" />
+            <polygon points="16,19 13,25 19,25" fill="#FB923C" />
           </svg>
         </div>
 
@@ -62,7 +62,7 @@ export function SplashScreen({ onFinish }: { onFinish?: () => void }) {
           as="h1"
           delay={0.15}
           scrambleSpeed={30}
-          className="font-serif text-6xl sm:text-7xl md:text-8xl font-normal tracking-tight text-white drop-shadow-[0_4px_24px_rgba(16,185,129,0.7)]"
+          className="font-serif text-6xl sm:text-7xl md:text-8xl font-normal tracking-tight text-white drop-shadow-[0_4px_24px_rgba(249,115,22,0.7)]"
         />
 
         {/* Generated Scramble Subtitle */}
@@ -75,7 +75,7 @@ export function SplashScreen({ onFinish }: { onFinish?: () => void }) {
 
         {/* Sleek Progress Bar (2.4s fill for 3.0s splash) */}
         <div className="mt-8 h-1 w-48 sm:w-64 rounded-full bg-emerald-950/80 overflow-hidden border border-emerald-500/25">
-          <div className="splash-progress-bar h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 rounded-full shadow-[0_0_12px_#10B981]" />
+          <div className="splash-progress-bar h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 rounded-full shadow-[0_0_12px_#F97316]" />
         </div>
 
         <p className="mt-4 font-mono text-[10px] text-white/40 tracking-wider">

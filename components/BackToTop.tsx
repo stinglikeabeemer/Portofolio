@@ -36,7 +36,7 @@ export function BackToTop() {
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
           aria-label="Back to top"
-          className="group fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/40 bg-[#061410]/85 text-emerald-400 backdrop-blur-xl shadow-lg shadow-black/40 hover:border-emerald-400 hover:bg-[#081a14] hover:text-white hover:shadow-emerald-500/25 transition-all"
+          className="group fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/40 bg-[#09060f]/85 text-emerald-400 backdrop-blur-xl shadow-lg shadow-black/40 hover:border-emerald-400 hover:bg-[#0e0a16] hover:text-white hover:shadow-emerald-500/25 transition-all"
         >
           <ChevronUp className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
           <span className="sr-only">Back to top</span>

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "next-themes";
 import { Sun, Moon, ArrowRight, ChevronDown, Menu, X, Mail } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
+import { HauntedStage } from "@/components/HauntedStage";
+import { Lanyard } from "@/components/Lanyard";
 
 const navItems = [
   { label: "Home", href: "#hero", active: true },
@@ -31,19 +32,16 @@ export function HeroSection() {
       id="hero"
       className="relative w-full min-h-screen min-h-[100svh] flex flex-col justify-between overflow-hidden"
     >
-      {/* Background: Raw Full HD Julian.jpg fills the entire screen edge-to-edge */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-        <Image
-          src="/images/julian.jpg"
-          alt="Galih Pradityo — Backend Architect Portfolio"
-          fill
-          priority
-          unoptimized
-          className="object-cover object-[24%_center] sm:object-center"
-        />
-        {/* Gentle bottom fade to transition into the next section while keeping artwork visible */}
-        <div className="absolute inset-x-0 bottom-0 h-[65%] sm:h-48 bg-gradient-to-t from-[#061410] via-[#061410]/85 sm:via-[#061410]/75 to-transparent pointer-events-none" />
-      </div>
+      {/* Background: original dark back-room scene with a flickering ceiling lamp */}
+      <HauntedStage />
+
+      {/* Hanging ID-card lanyard (drag to swing) */}
+      <Lanyard
+        photo="/images/galih.jpg"
+        name="GALIH P."
+        role="Backend & API Engineer"
+        className="absolute z-20 top-0 right-[2%] sm:right-[8%] lg:right-[12%] h-[28svh] sm:h-[78vh] w-[150px] sm:w-[300px] lg:w-[340px]"
+      />
 
       {/* TOP BAR (Full Width Header right on the background) */}
       <div className="relative z-30 flex items-center justify-between px-4 sm:px-10 lg:px-16 pt-5 sm:pt-8 md:pt-10">
@@ -60,7 +58,7 @@ export function HeroSection() {
                 d="M16 4L28 26H22L16 14.5L10 26H4L16 4Z"
                 fill="white"
               />
-              <polygon points="16,19 13,25 19,25" fill="#34D399" />
+              <polygon points="16,19 13,25 19,25" fill="#FB923C" />
             </svg>
           </a>
 
@@ -92,7 +90,7 @@ export function HeroSection() {
                   {isHovered && !item.active && (
                     <motion.span
                       layoutId="heroHoverUnderline"
-                      className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-emerald-400 rounded-full shadow-[0_0_10px_#34D399]"
+                      className="absolute -bottom-1 left-0 right-0 h-[2.5px] bg-emerald-400 rounded-full shadow-[0_0_10px_#FB923C]"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -148,7 +146,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-x-4 top-full mt-3 origin-top rounded-2xl border border-white/15 bg-[#061410]/95 p-2 shadow-2xl backdrop-blur-xl sm:hidden"
+              className="absolute inset-x-4 top-full mt-3 origin-top rounded-2xl border border-white/15 bg-[#09060f]/95 p-2 shadow-2xl backdrop-blur-xl sm:hidden"
             >
               {navItems.map((item) => (
                 <a
@@ -192,7 +190,7 @@ export function HeroSection() {
           text="GALIH"
           as="h1"
           delay={0.1}
-          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-normal tracking-tight text-white uppercase leading-[0.9] drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
+          className="neon-flicker font-pixel text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-normal tracking-wide text-orange-100 uppercase leading-[0.8]"
         />
 
         {/* Subtitle: RADEN MAS GALIH PRADITYO */}
@@ -200,7 +198,7 @@ export function HeroSection() {
           text="Raden Mas Galih Pradityo"
           as="p"
           delay={0.25}
-          className="mt-3 font-display text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-[0.16em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+          className="mt-3 font-pixel text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-[0.12em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
         />
 
         {/* Specialist Tag */}
@@ -228,7 +226,7 @@ export function HeroSection() {
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-[#04140e] shadow-lg shadow-emerald-500/30 transition-all hover:-translate-y-0.5 hover:bg-emerald-400"
+            className="group inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-[#1a0a00] shadow-lg shadow-emerald-500/30 transition-all hover:-translate-y-0.5 hover:bg-emerald-400"
           >
             View Projects
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -68,7 +68,7 @@ export function ProjectsSection() {
                 className={`relative rounded-full px-4 sm:px-5 py-2 sm:py-2.5 font-mono text-xs sm:text-sm font-semibold tracking-wide transition-colors ${
                   isActive
                     ? "text-white"
-                    : "border border-slate-200/80 bg-white/70 text-slate-600 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#05130e]/80 dark:text-slate-300 dark:hover:text-emerald-400"
+                    : "border border-slate-200/80 bg-white/70 text-slate-600 hover:text-emerald-600 dark:border-emerald-500/20 dark:bg-[#08050d]/80 dark:text-slate-300 dark:hover:text-emerald-400"
                 }`}
               >
                 {isActive && (

@@ -14,7 +14,6 @@ import {
 import { portfolioData } from "@/data/portfolio";
 import { SkillBadge } from "@/components/SkillBadge";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
-import { InteractivePortrait } from "@/components/InteractivePortrait";
 
 export function AboutSkillsSection() {
   const { personal, skills } = portfolioData;
@@ -68,7 +67,7 @@ export function AboutSkillsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-5 sm:p-8 md:p-9 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/90 dark:shadow-[0_10px_35px_rgba(4,13,10,0.5)] overflow-hidden group"
+            className="relative lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-5 sm:p-8 md:p-9 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] overflow-hidden group"
           >
             {/* HUD Cyber Corner Accents */}
             <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-400/50 rounded-tl-2xl pointer-events-none" />
@@ -102,16 +101,8 @@ export function AboutSkillsSection() {
                 className="mt-1.5 font-mono text-xs sm:text-sm md:text-base font-semibold text-emerald-600 dark:text-emerald-400"
               />
 
-              {/* Interactive Portrait (Iron Man Helmet Mask + Galih Real Face Reveal on Hover) */}
-              <InteractivePortrait
-                baseImage="/images/ironman.jpg"
-                revealImage="/images/galih.jpg"
-                alt="Raden Mas Galih Pradityo"
-                spotlightRadius={55}
-              />
-
               {/* Clean Concise Bio */}
-              <p className="text-sm sm:text-base md:text-[17px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-5 text-sm sm:text-base md:text-[17px] leading-relaxed text-slate-600 dark:text-slate-300">
                 I design RESTful APIs, relational and document database schemas, and AI integrations
                 with Laravel and FastAPI — built to be secure, maintainable, and easy for frontend
                 and mobile teams to consume.
@@ -135,7 +126,7 @@ export function AboutSkillsSection() {
 
             {/* Quick Metrics Bar */}
             <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3 border-t border-slate-200/70 pt-6 dark:border-emerald-500/15">
-              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#05130e]/70">
+              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#08050d]/70">
                 <p className="font-display text-lg sm:text-2xl md:text-3xl font-black text-emerald-500 dark:text-emerald-400">
                   3.80
                 </p>
@@ -144,7 +135,7 @@ export function AboutSkillsSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#05130e]/70">
+              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#08050d]/70">
                 <p className="font-display text-lg sm:text-2xl md:text-3xl font-black text-teal-400">
                   5+
                 </p>
@@ -153,7 +144,7 @@ export function AboutSkillsSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#05130e]/70">
+              <div className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-2 sm:p-3.5 md:p-4 text-center dark:border-emerald-500/15 dark:bg-[#08050d]/70">
                 <p className="font-display text-lg sm:text-2xl md:text-3xl font-black text-cyan-400">
                   YPLI
                 </p>
@@ -179,7 +170,7 @@ export function AboutSkillsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.5, delay: groupIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative rounded-3xl border border-slate-200/80 bg-white/80 p-4.5 sm:p-6 md:p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/90 overflow-hidden group"
+                  className="relative rounded-3xl border border-slate-200/80 bg-white/80 p-4.5 sm:p-6 md:p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 overflow-hidden group"
                 >
                   {/* HUD Cyber Corner Accents */}
                   <div className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-emerald-400/40 rounded-tr-xl pointer-events-none transition-colors group-hover:border-emerald-400" />

@@ -10,6 +10,8 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
 import { BackToTop } from "@/components/BackToTop";
 import { CyberBackground } from "@/components/CyberBackground";
+import { MascotStage, NightCrewLineup } from "@/components/MascotStage";
+import { SectionDecor } from "@/components/Decor";
 
 export default function HomePage() {
   const [splashFinished, setSplashFinished] = useState(false);
@@ -26,7 +28,7 @@ export default function HomePage() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="relative overflow-hidden"
       >
-        {/* Full-bleed Hero Section with Julian Artwork (Completely Untouched) */}
+        {/* Full-bleed Hero: dark back room + hanging ID-card lanyard */}
         <HeroSection />
 
         {/* Post-Hero Container with Living Architecture Graph Background Effect */}
@@ -35,17 +37,35 @@ export default function HomePage() {
           <CyberBackground />
 
           {/* Combined About & Skills Section (py-20) */}
-          <AboutSkillsSection />
+          <div className="relative">
+            <SectionDecor variant="about" />
+            <AboutSkillsSection />
+          </div>
 
           {/* Featured Projects Section (py-20) */}
-          <ProjectsSection />
+          <div className="relative">
+            <SectionDecor variant="projects" />
+            <ProjectsSection />
+          </div>
 
           {/* Organizational Experience & Achievements Timeline Section (py-20) */}
-          <ExperienceSection />
+          <div className="relative">
+            <SectionDecor variant="experience" />
+            <ExperienceSection />
+          </div>
 
           {/* Contact Hub Section (py-20) */}
-          <ContactSection />
+          <div className="relative">
+            <SectionDecor variant="contact" />
+            <ContactSection />
+          </div>
+
+          {/* Finale: the whole night crew rises as you reach the bottom */}
+          <NightCrewLineup />
         </div>
+
+        {/* One crew member peeks up from the screen edge per section */}
+        <MascotStage />
 
         {/* Floating Back to Top Button */}
         <BackToTop />

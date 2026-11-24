@@ -21,7 +21,7 @@ export function SkillBadge({
   > = {
     violet: {
       border:
-        "hover:border-emerald-500/50 dark:hover:border-emerald-400/50 hover:shadow-[0_8px_30px_-8px_rgba(16,185,129,0.3)]",
+        "hover:border-emerald-500/50 dark:hover:border-emerald-400/50 hover:shadow-[0_8px_30px_-8px_rgba(249,115,22,0.3)]",
       badge:
         "bg-emerald-500/10 text-emerald-700 border-emerald-500/25 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30",
       dot: "bg-emerald-400",
@@ -51,7 +51,7 @@ export function SkillBadge({
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: (index % 6) * 0.04, ease: "easeOut" }}
       whileHover={{ y: -4 }}
-      className={`group relative flex w-full h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 sm:p-4 backdrop-blur-sm transition-all duration-300 dark:border-emerald-500/20 dark:bg-[#05130e]/80 ${currentStyle.border}`}
+      className={`group relative flex w-full h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 sm:p-4 backdrop-blur-sm transition-all duration-300 dark:border-emerald-500/20 dark:bg-[#08050d]/80 ${currentStyle.border}`}
     >
       <div className="flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
         <div className="flex items-center gap-2">

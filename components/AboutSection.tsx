@@ -47,7 +47,7 @@ export function AboutSection() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -4 }}
-            className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#081a14]/90 dark:shadow-[0_10px_35px_rgba(4,13,10,0.5)] sm:p-8"
+            className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] sm:p-8"
           >
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300">
@@ -72,7 +72,7 @@ export function AboutSection() {
                 ].map((point) => (
                   <div
                     key={point}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-200/60 bg-slate-50/70 p-3 text-xs font-medium text-slate-700 dark:border-emerald-500/15 dark:bg-[#05130e]/70 dark:text-slate-300"
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200/60 bg-slate-50/70 p-3 text-xs font-medium text-slate-700 dark:border-emerald-500/15 dark:bg-[#08050d]/70 dark:text-slate-300"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                     <span>{point}</span>
@@ -86,7 +86,7 @@ export function AboutSection() {
               {personal.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-3.5 dark:border-emerald-500/15 dark:bg-[#05130e]/70"
+                  className="rounded-2xl border border-slate-200/60 bg-slate-50/80 p-3.5 dark:border-emerald-500/15 dark:bg-[#08050d]/70"
                 >
                   <p className="font-display text-lg font-extrabold text-emerald-500 dark:text-emerald-400 sm:text-xl">
                     {stat.value}
@@ -109,7 +109,7 @@ export function AboutSection() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -4 }}
-            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-gradient-to-br from-emerald-500/5 via-white/90 to-teal-500/5 p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:from-[#09221a]/95 dark:via-[#081a14]/90 dark:to-[#05130e]/95 dark:shadow-[0_10px_35px_rgba(4,13,10,0.5)] sm:p-8"
+            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-gradient-to-br from-emerald-500/5 via-white/90 to-teal-500/5 p-7 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:from-[#130d1e]/95 dark:via-[#0e0a16]/90 dark:to-[#08050d]/95 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] sm:p-8"
           >
             <div className="space-y-5">
               <div className="flex items-center justify-between">
@@ -144,7 +144,7 @@ export function AboutSection() {
                   {personal.education.coursework.map((course) => (
                     <span
                       key={course}
-                      className="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-emerald-500/15 dark:bg-[#05130e]/70 dark:text-slate-300"
+                      className="rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-emerald-500/15 dark:bg-[#08050d]/70 dark:text-slate-300"
                     >
                       {course}
                     </span>

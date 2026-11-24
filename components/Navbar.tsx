@@ -67,7 +67,7 @@ export function Navbar() {
       } w-[92vw] max-w-sm sm:max-w-md md:w-auto md:max-w-fit`}
     >
       {/* Floating Minimalist Glassmorphic Pill Capsule in Center */}
-      <div className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-slate-200/80 bg-white/85 p-1.5 sm:p-2 shadow-2xl shadow-black/15 backdrop-blur-2xl dark:border-emerald-500/30 dark:bg-[#061410]/85 dark:shadow-[0_12px_45px_rgba(0,0,0,0.6)] w-full md:w-auto">
+      <div className="flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-slate-200/80 bg-white/85 p-1.5 sm:p-2 shadow-2xl shadow-black/15 backdrop-blur-2xl dark:border-emerald-500/30 dark:bg-[#09060f]/85 dark:shadow-[0_12px_45px_rgba(0,0,0,0.6)] w-full md:w-auto">
         {/* Desktop Navigation Links with Fluid Sliding Indicator & Hover Effect */}
         <nav
           aria-label="Floating Navigation"
@@ -109,7 +109,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="activeTabDot"
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_#10B981]"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_#F97316]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -162,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 8, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="mt-2 w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl dark:border-emerald-500/25 dark:bg-[#061410]/95 md:hidden"
+            className="mt-2 w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl dark:border-emerald-500/25 dark:bg-[#09060f]/95 md:hidden"
           >
             <div className="space-y-1">
               {navItems.map((item) => {
@@ -180,7 +180,7 @@ export function Navbar() {
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#F97316]" />
                     )}
                   </a>
                 );
