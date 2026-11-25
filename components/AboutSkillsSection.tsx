@@ -14,6 +14,7 @@ import {
 import { portfolioData } from "@/data/portfolio";
 import { SkillBadge } from "@/components/SkillBadge";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
+import { GiantRax } from "@/components/GiantRax";
 
 export function AboutSkillsSection() {
   const { personal, skills } = portfolioData;
@@ -61,13 +62,15 @@ export function AboutSkillsSection() {
 
         {/* Unified Bento Grid: Left (Profile & Academics) | Right (Tech Arsenal) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-          {/* Left Card: Profile & Academic Foundation (lg:col-span-5) */}
+          {/* Left column: profile card + RAX-01, the giant crew member */}
+          <div className="lg:col-span-5 flex flex-col">
+          {/* Left Card: Profile & Academic Foundation */}
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-5 sm:p-8 md:p-9 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] overflow-hidden group"
+            className="relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white/80 p-5 sm:p-8 md:p-9 shadow-sm backdrop-blur-md dark:border-emerald-500/20 dark:bg-[#0e0a16]/90 dark:shadow-[0_10px_35px_rgba(6,4,10,0.5)] overflow-hidden group"
           >
             {/* HUD Cyber Corner Accents */}
             <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-400/50 rounded-tl-2xl pointer-events-none" />
@@ -154,6 +157,10 @@ export function AboutSkillsSection() {
               </div>
             </div>
           </motion.div>
+
+          {/* RAX-01 fills the empty space under the profile card on desktop */}
+          <GiantRax className="hidden lg:block mx-auto mt-10 w-[88%] max-w-[320px]" />
+          </div>
 
           {/* Right Bento Grid: Core Technical Stack (lg:col-span-7) */}
           <div className="lg:col-span-7 flex flex-col gap-6">
