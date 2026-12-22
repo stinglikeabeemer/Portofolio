@@ -211,7 +211,7 @@ export function HeroSection() {
 
         {/* Narrative Bio Paragraph */}
         <TextGenerateEffect
-          text="5th-semester Software Engineering student at IPB University (GPA 3.80/4.00) specializing in scalable RESTful APIs, database modeling, and AI/CV backend pipelines."
+          text="Fifth-semester Software Engineering student at IPB University (GPA 3.80/4.00) focused on backend development, API design and database modeling."
           as="p"
           delay={0.55}
           className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-white font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"

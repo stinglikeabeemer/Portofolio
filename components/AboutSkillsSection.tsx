@@ -114,7 +114,7 @@ export function AboutSkillsSection() {
               {/* Quick Focus Points */}
               <div className="mt-6 space-y-3">
                 {[
-                  "RESTful API & Microservices with Laravel 12 & FastAPI",
+                  "RESTful APIs with Laravel & FastAPI",
                   "Multi-Role Security (RBAC, Sanctum & PostgreSQL RLS)",
                   "SQL & NoSQL Schemas (PostgreSQL, MySQL, MongoDB)",
                   "AI & Computer Vision Integration (Gemini API & OpenCV)",
