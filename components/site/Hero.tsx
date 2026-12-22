@@ -83,7 +83,7 @@ export function Hero() {
         transition={{ type: "spring", stiffness: 180, damping: 14, delay: 1.1 }}
         className="absolute right-[5%] top-[44%] z-10 hidden lg:block xl:right-[9%]"
       >
-        <Blob size={150} wave />
+        <Blob size={150} wave bounceEvery={[3000, 5000]} />
       </motion.div>
 
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-5 text-center">
@@ -93,7 +93,7 @@ export function Hero() {
           transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.9 }}
           className="mb-4 lg:hidden"
         >
-          <Blob size={96} wave />
+          <Blob size={96} wave bounceEvery={[3000, 5000]} />
         </motion.div>
         <motion.span
           initial={{ opacity: 0, y: 12 }}

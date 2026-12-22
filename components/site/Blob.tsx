@@ -17,6 +17,8 @@ interface BlobProps {
   track?: boolean;
   className?: string;
   label?: string;
+  /** Every few seconds (random between the two values, in ms) do a bouncy hop while blinking. */
+  bounceEvery?: [number, number];
 }
 
 const BODY = "M100 30 C 150 30 172 66 170 106 C 168 148 140 174 100 174 C 58 174 30 148 30 106 C 30 64 52 30 100 30 Z";
@@ -38,12 +40,14 @@ export function Blob({
   track = true,
   className = "",
   label = "Colokan, the blob mascot",
+  bounceEvery,
 }: BlobProps) {
   const reduce = useReducedMotion();
   const ref = useRef<SVGSVGElement>(null);
   const [blink, setBlink] = useState(false);
   const [excited, setExcited] = useState(false);
   const [pops, setPops] = useState<number[]>([]);
+  const [bouncing, setBouncing] = useState(false);
 
   // Pupils: spring towards the pointer, a few units at most.
   const px = useMotionValue(0);
@@ -80,6 +84,28 @@ export function Blob({
     loop();
     return () => window.clearTimeout(t);
   }, [reduce]);
+
+  // Periodic bounce burst: three hops that get smaller, with a double blink.
+  const minGap = bounceEvery?.[0];
+  const maxGap = bounceEvery?.[1];
+  useEffect(() => {
+    if (reduce || minGap === undefined || maxGap === undefined) return;
+    const timers: number[] = [];
+    let next: number;
+    const schedule = () => {
+      next = window.setTimeout(() => {
+        setBouncing(true);
+        [0, 160, 520, 680].forEach((at, i) => timers.push(window.setTimeout(() => setBlink(i % 2 === 0), at)));
+        timers.push(window.setTimeout(() => setBouncing(false), 1100));
+        schedule();
+      }, minGap + Math.random() * (maxGap - minGap));
+    };
+    schedule();
+    return () => {
+      window.clearTimeout(next);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [reduce, minGap, maxGap]);
 
   const sad = mood === "sad";
   const happyFace = excited && !sad;
@@ -178,9 +204,21 @@ export function Blob({
             ? undefined
             : excited
               ? { y: [0, -18, 0], scaleY: [1, 1.06, 0.94, 1], scaleX: [1, 0.95, 1.05, 1] }
-              : { y: [0, -5, 0], scaleY: [1, 1.025, 1], scaleX: [1, 0.985, 1] }
+              : bouncing
+                ? {
+                    y: [0, -26, 0, -14, 0, -6, 0],
+                    scaleY: [1, 1.08, 0.88, 1.05, 0.93, 1.02, 1],
+                    scaleX: [1, 0.94, 1.1, 0.97, 1.06, 0.99, 1],
+                  }
+                : { y: [0, -5, 0], scaleY: [1, 1.025, 1], scaleX: [1, 0.985, 1] }
         }
-        transition={excited ? { duration: 0.55, ease: "easeOut" } : loop(2.6)}
+        transition={
+          excited
+            ? { duration: 0.55, ease: "easeOut" }
+            : bouncing
+              ? { duration: 1.05, ease: "easeOut" }
+              : loop(2.6)
+        }
       >
         {/* waving arm (behind body) */}
         {wave && (
