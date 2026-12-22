@@ -3,42 +3,50 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X, Monitor, FlaskConical } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { GalleryItem } from "@/data/portfolio";
 
 /**
- * Project documentation gallery, styled as an old CRT monitor to match the
- * night-shift theme: a main viewer, a thumbnail strip, optional tabs to split
- * app screenshots from research figures, and a full-screen lightbox.
- * Keyboard: ← / → to browse, Esc to close the lightbox.
+ * Documentation gallery for a project page: a large viewer, a thumbnail strip,
+ * a segmented control to split app screenshots from research figures, and a
+ * full-screen lightbox. Keyboard: ← / → to browse, Esc to close the lightbox.
  */
 
 const TABS = [
-  { id: "all", label: "All", icon: null },
-  { id: "screen", label: "Interface", icon: Monitor },
-  { id: "figure", label: "Research & Architecture", icon: FlaskConical },
+  { id: "all", label: "All" },
+  { id: "screen", label: "Interface" },
+  { id: "figure", label: "Research & architecture" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
 
-export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; projectTitle: string }) {
+export function ProjectGallery({
+  items,
+  projectTitle,
+  accent = "#2f6bff",
+}: {
+  items: GalleryItem[];
+  projectTitle: string;
+  accent?: string;
+}) {
   const hasBothKinds = items.some((i) => i.kind === "figure") && items.some((i) => i.kind !== "figure");
   const [tab, setTab] = useState<TabId>("all");
-  const [index, setIndex] = useState(0);
+  const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [open, setOpen] = useState(false);
 
   const visible = useMemo(
     () => items.filter((i) => tab === "all" || (tab === "figure" ? i.kind === "figure" : i.kind !== "figure")),
-    [items, tab]
+    [items, tab],
   );
-  const current = visible[Math.min(index, visible.length - 1)];
+  const safeIndex = Math.min(index, visible.length - 1);
+  const current = visible[safeIndex];
 
   const go = useCallback(
-    (dir: 1 | -1) => setIndex((i) => (i + dir + visible.length) % visible.length),
-    [visible.length]
+    (step: 1 | -1) => setState(([i]) => [(i + step + visible.length) % visible.length, step]),
+    [visible.length],
   );
+  const jump = (i: number) => setState(([prev]) => [i, i >= prev ? 1 : -1]);
 
-  // keyboard navigation while the lightbox is open
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -57,23 +65,26 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
 
   if (!current) return null;
   const isFigure = current.kind === "figure";
+  const counter = `${safeIndex + 1} / ${visible.length}`;
 
   return (
     <section aria-label={`${projectTitle} documentation`}>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-emerald-600 dark:text-emerald-400">
-            Documentation
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Inside the build
+          <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-ink sm:text-5xl">
+            Inside the build<span style={{ color: accent }}>.</span>
           </h2>
+          <p className="mt-3 text-lg text-muted">Screenshots and figures from the real thing.</p>
         </div>
+
         {hasBothKinds && (
-          <div role="tablist" className="flex flex-wrap gap-2">
-            {TABS.map(({ id, label, icon: Icon }) => {
+          <div role="tablist" aria-label="Filter images" className="relative flex w-fit rounded-full bg-mist p-1">
+            {TABS.map(({ id, label }) => {
               const active = tab === id;
-              const count = id === "all" ? items.length : items.filter((i) => (id === "figure" ? i.kind === "figure" : i.kind !== "figure")).length;
+              const count =
+                id === "all"
+                  ? items.length
+                  : items.filter((i) => (id === "figure" ? i.kind === "figure" : i.kind !== "figure")).length;
               return (
                 <button
                   key={id}
@@ -82,17 +93,22 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
                   aria-selected={active}
                   onClick={() => {
                     setTab(id);
-                    setIndex(0);
+                    setState([0, 1]);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                    active
-                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "border-slate-200 text-slate-500 hover:border-emerald-500/50 hover:text-emerald-600 dark:border-white/10 dark:text-slate-400 dark:hover:text-emerald-300"
+                  className={`relative rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors sm:px-4 ${
+                    active ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
-                  {Icon && <Icon className="h-3.5 w-3.5" />}
-                  {label}
-                  <span className="opacity-60">{count}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="gallery-tab"
+                      className="absolute inset-0 rounded-full bg-white shadow-card"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">
+                    {label} <span className="text-muted">{count}</span>
+                  </span>
                 </button>
               );
             })}
@@ -100,23 +116,24 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
         )}
       </div>
 
-      {/* CRT monitor viewer */}
-      <div className="mt-8 rounded-[28px] border border-[#2c2436] bg-[#16111c] p-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7),0_0_60px_-20px_rgba(249,115,22,0.25)] sm:p-4">
-        <div className="relative overflow-hidden rounded-[20px] bg-[#05030a]">
+      {/* Viewer */}
+      <div className="mt-10 rounded-[36px] bg-mist p-3 sm:p-4">
+        <div className="relative overflow-hidden rounded-[28px] bg-white">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="group relative block aspect-[16/10] w-full cursor-zoom-in"
+            className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden"
             aria-label={`Open "${current.caption}" full screen`}
           >
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence initial={false} custom={dir} mode="popLayout">
               <motion.div
-                key={current.src}
-                initial={{ opacity: 0, filter: "brightness(2) blur(2px)" }}
-                animate={{ opacity: 1, filter: "brightness(1) blur(0px)" }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                className={`absolute inset-0 ${isFigure ? "bg-white p-4 sm:p-8" : ""}`}
+                key={`${tab}-${current.src}`}
+                custom={dir}
+                initial={{ opacity: 0, x: dir * 60 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: dir * -60 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className={`absolute inset-0 ${isFigure ? "p-4 sm:p-8" : ""}`}
               >
                 <div className="relative h-full w-full">
                   <Image
@@ -129,63 +146,55 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
                 </div>
               </motion.div>
             </AnimatePresence>
-            {/* scanlines + vignette */}
-            <span className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgba(0,0,0,0.08)_0px,rgba(0,0,0,0.08)_1px,transparent_1px,transparent_3px)]" />
-            {!isFigure && (
-              <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_62%,rgba(0,0,0,0.45))]" />
-            )}
-            <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[11px] text-orange-200 opacity-0 transition-opacity group-hover:opacity-100">
-              <Maximize2 className="h-3 w-3" /> Full screen
+            <span className="pointer-events-none absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-ink opacity-0 shadow-card backdrop-blur transition-opacity group-hover:opacity-100">
+              <Maximize2 className="h-3.5 w-3.5" /> Full screen
             </span>
           </button>
 
           {visible.length > 1 && (
             <>
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Previous image"
-                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-orange-200 backdrop-blur transition hover:border-orange-400 hover:text-white"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Next image"
-                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-orange-200 backdrop-blur transition hover:border-orange-400 hover:text-white"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
+              {[
+                { step: -1 as const, Icon: ChevronLeft, label: "Previous image", side: "left-3 sm:left-4" },
+                { step: 1 as const, Icon: ChevronRight, label: "Next image", side: "right-3 sm:right-4" },
+              ].map(({ step, Icon, label, side }) => (
+                <button
+                  key={step}
+                  type="button"
+                  onClick={() => go(step)}
+                  aria-label={label}
+                  className={`absolute ${side} top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-card backdrop-blur transition-transform hover:scale-105`}
+                >
+                  <Icon className="h-5 w-5" />
+                </button>
+              ))}
             </>
           )}
         </div>
 
-        {/* bezel: caption + counter + power LED */}
-        <div className="flex items-start gap-3 px-2 pb-1 pt-3 sm:items-center">
-          <p className="flex-1 text-sm leading-relaxed text-slate-300">{current.caption}</p>
-          <span className="shrink-0 font-pixel text-lg tracking-widest text-orange-300/80">
-            {String(Math.min(index, visible.length - 1) + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
+        <div className="flex items-start gap-4 px-3 pb-2 pt-4 sm:items-center">
+          <p className="flex-1 text-[15px] leading-relaxed text-ink-2">{current.caption}</p>
+          <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[13px] font-bold tabular-nums text-ink">
+            {counter}
           </span>
-          <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-orange-500 shadow-[0_0_10px_3px_rgba(249,115,22,0.5)] sm:mt-0" />
         </div>
       </div>
 
-      {/* thumbnails */}
+      {/* Thumbnails */}
       {visible.length > 1 && (
-        <div className="mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
+        <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-2">
           {visible.map((item, i) => {
-            const active = i === Math.min(index, visible.length - 1);
+            const active = i === safeIndex;
             return (
               <button
                 key={item.src}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => jump(i)}
                 aria-label={`Show image ${i + 1}: ${item.caption}`}
                 aria-current={active}
-                className={`relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-lg border-2 transition sm:w-36 ${
-                  active ? "border-orange-500 shadow-[0_0_18px_rgba(249,115,22,0.35)]" : "border-transparent opacity-55 hover:opacity-100"
-                } ${item.kind === "figure" ? "bg-white" : "bg-black"}`}
+                className={`relative aspect-[16/10] w-28 shrink-0 overflow-hidden rounded-2xl bg-mist transition-all sm:w-36 ${
+                  active ? "ring-2 ring-offset-2" : "opacity-55 hover:opacity-100"
+                }`}
+                style={active ? ({ "--tw-ring-color": accent } as React.CSSProperties) : undefined}
               >
                 <Image
                   src={item.src}
@@ -200,7 +209,7 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
         </div>
       )}
 
-      {/* lightbox */}
+      {/* Lightbox */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -210,24 +219,22 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex flex-col bg-black/92 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex flex-col bg-white/95 backdrop-blur-xl"
             onClick={() => setOpen(false)}
           >
-            <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-              <span className="font-pixel text-xl tracking-widest text-orange-300">
-                {String(Math.min(index, visible.length - 1) + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
-              </span>
+            <div className="flex items-center justify-between px-4 py-4 sm:px-6">
+              <span className="rounded-full bg-mist px-3 py-1 text-[13px] font-bold tabular-nums text-ink">{counter}</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white hover:border-orange-400"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-mist text-ink hover:bg-line"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="relative flex-1" onClick={(e) => e.stopPropagation()}>
-              <div className={`absolute inset-4 sm:inset-x-20 ${isFigure ? "rounded-xl bg-white p-4" : ""}`}>
+              <div className="absolute inset-4 sm:inset-x-24">
                 <div className="relative h-full w-full">
                   <Image src={current.src} alt={current.caption} fill sizes="100vw" className="object-contain" />
                 </div>
@@ -238,7 +245,7 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
                     type="button"
                     onClick={() => go(-1)}
                     aria-label="Previous image"
-                    className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white hover:border-orange-400 sm:left-4"
+                    className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-card sm:left-6"
                   >
                     <ChevronLeft className="h-6 w-6" />
                   </button>
@@ -246,14 +253,17 @@ export function ProjectGallery({ items, projectTitle }: { items: GalleryItem[]; 
                     type="button"
                     onClick={() => go(1)}
                     aria-label="Next image"
-                    className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white hover:border-orange-400 sm:right-4"
+                    className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-card sm:right-6"
                   >
                     <ChevronRight className="h-6 w-6" />
                   </button>
                 </>
               )}
             </div>
-            <p className="px-6 pb-6 pt-3 text-center text-sm text-slate-300" onClick={(e) => e.stopPropagation()}>
+            <p
+              className="mx-auto max-w-3xl px-6 pb-8 pt-4 text-center text-[15px] text-ink-2"
+              onClick={(e) => e.stopPropagation()}
+            >
               {current.caption}
             </p>
           </motion.div>

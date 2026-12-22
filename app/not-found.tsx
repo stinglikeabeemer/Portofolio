@@ -1,25 +1,24 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Blob } from "@/components/site/Blob";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[80svh] flex-col items-center justify-center px-4 text-center">
-      <div className="pointer-events-none absolute h-80 w-80 rounded-full bg-emerald-500/10 blur-[120px]" />
-      <p className="relative font-mono text-xs font-bold uppercase tracking-[0.28em] text-emerald-600 dark:text-emerald-400">
-        Error 404
+    <main className="flex min-h-[80svh] flex-col items-center justify-center px-5 pt-24 text-center">
+      <Blob size={180} mood="sad" unplugged track={false} label="Colokan the blob, sad and unplugged" />
+      <p className="mt-2 text-[clamp(5rem,18vw,10rem)] font-extrabold leading-none tracking-[-0.06em] text-ink">
+        4<span className="text-pop-coral">0</span>4
       </p>
-      <h1 className="relative mt-3 font-serif text-6xl text-slate-900 dark:text-white sm:text-7xl">
-        Page not found
-      </h1>
-      <p className="relative mt-4 max-w-md text-slate-600 dark:text-slate-400">
-        The route you requested doesn&apos;t exist — maybe the project moved or the link has a typo.
+      <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">Page not found.</h1>
+      <p className="mt-3 max-w-md text-lg text-muted">
+        Colokan pulled the plug on this one. The page doesn&apos;t exist, or the link has a typo.
       </p>
       <Link
         href="/"
-        className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5 hover:bg-emerald-500"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to portfolio
+        Back home
       </Link>
     </main>
   );

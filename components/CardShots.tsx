@@ -117,7 +117,7 @@ export function CardShots({ shots, title, href }: CardShotsProps) {
       </Link>
 
       {/* Soft fade at the bottom so the dots stay readable */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/35 to-transparent" />
 
       {count > 1 && (
         <>
@@ -130,7 +130,7 @@ export function CardShots({ shots, title, href }: CardShotsProps) {
               type="button"
               aria-label={label}
               onClick={() => go(step)}
-              className={`absolute ${side} top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/60 p-1.5 text-white opacity-0 backdrop-blur transition-opacity hover:bg-black/80 focus-visible:opacity-100 group-hover:opacity-100`}
+              className={`absolute ${side} top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 shadow-card backdrop-blur transition-all hover:scale-105 focus-visible:opacity-100 group-hover:opacity-100`}
             >
               <Icon className="h-4 w-4" />
             </button>
@@ -145,7 +145,7 @@ export function CardShots({ shots, title, href }: CardShotsProps) {
                 aria-current={i === index}
                 onClick={() => jump(i)}
                 className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-5 bg-orange-400" : "w-1.5 bg-white/50 hover:bg-white/80"
+                  i === index ? "w-5 bg-white" : "w-1.5 bg-white/55 hover:bg-white/85"
                 }`}
               />
             ))}

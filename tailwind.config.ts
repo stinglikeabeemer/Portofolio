@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // Light-only design; "class" keeps leftover dark: utilities from ever switching on.
   darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -11,64 +12,38 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
-        display: ["NightShiftPixel", "var(--font-pixel)", "monospace"],
-        serif: ["NightShiftPixel", "var(--font-pixel)", "monospace"],
-        pixel: ["NightShiftPixel", "var(--font-pixel)", "monospace"],
-        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        // Horror theme: the old green accent scale now renders as stage-light orange,
-        // and teal as haunted violet, so every existing class picks up the new palette.
-        emerald: {
-          50: "#fff7ed",
-          100: "#ffedd5",
-          200: "#fed7aa",
-          300: "#fdba74",
-          400: "#fb923c",
-          500: "#f97316",
-          600: "#ea580c",
-          700: "#c2410c",
-          800: "#9a3412",
-          900: "#7c2d12",
-          950: "#431407",
+        ink: {
+          DEFAULT: "#111114",
+          2: "#3a3a42",
         },
-        teal: {
-          50: "#faf5ff",
-          100: "#f3e8ff",
-          200: "#e9d5ff",
-          300: "#d8b4fe",
-          400: "#c084fc",
-          500: "#a855f7",
-          600: "#9333ea",
-          700: "#7e22ce",
-          800: "#6b21a8",
-          900: "#581c87",
-          950: "#3b0764",
+        muted: "#6e6e78",
+        mist: "#f5f5f7",
+        line: "#e8e8ec",
+        pop: {
+          blue: "#2f6bff",
+          coral: "#ff5a3d",
+          mint: "#12b76a",
+          sun: "#f5a623",
+          violet: "#7a5af8",
+          pink: "#ee46bc",
         },
-        brand: {
-          emerald: "#F97316",
-          teal: "#A855F7",
-          cyan: "#06B6D4",
-          violet: "#7C3AED",
-          gold: "#F59E0B",
-        },
-        forest: {
-          950: "#060409",
-          900: "#09060f",
-          850: "#0c0814",
-          800: "#120c1c",
-          700: "#1b1229",
-        },
-      },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, rgba(249, 115, 22, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px)",
       },
       boxShadow: {
-        glow: "0 0 35px -5px rgba(249, 115, 22, 0.3)",
-        "glow-emerald": "0 0 35px -5px rgba(249, 115, 22, 0.35)",
-        "glow-cyan": "0 0 35px -5px rgba(6, 182, 212, 0.35)",
+        card: "0 1px 2px rgba(17,17,20,0.04), 0 12px 32px -12px rgba(17,17,20,0.12)",
+        lift: "0 2px 4px rgba(17,17,20,0.04), 0 28px 60px -20px rgba(17,17,20,0.22)",
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 60s linear infinite",
       },
     },
   },
