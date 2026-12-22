@@ -47,7 +47,7 @@ export function Blob({
   const [blink, setBlink] = useState(false);
   const [excited, setExcited] = useState(false);
   const [pops, setPops] = useState<number[]>([]);
-  const [bouncing, setBouncing] = useState(false);
+  const [hop, setHop] = useState(0);
 
   // Pupils: spring towards the pointer, a few units at most.
   const px = useMotionValue(0);
@@ -94,9 +94,8 @@ export function Blob({
     let next: number;
     const schedule = () => {
       next = window.setTimeout(() => {
-        setBouncing(true);
+        setHop((h) => h + 1);
         [0, 160, 520, 680].forEach((at, i) => timers.push(window.setTimeout(() => setBlink(i % 2 === 0), at)));
-        timers.push(window.setTimeout(() => setBouncing(false), 1100));
         schedule();
       }, minGap + Math.random() * (maxGap - minGap));
     };
@@ -196,6 +195,8 @@ export function Blob({
         </g>
       )}
 
+      {/* hop wrapper: CSS keyframes (globals.css), restarted by changing the key */}
+      <g key={hop} className={hop > 0 ? "blob-hop" : undefined}>
       {/* body: idle bob + squash, jumps when excited */}
       <motion.g
         style={{ originX: "100px", originY: "174px" }}
@@ -204,20 +205,10 @@ export function Blob({
             ? undefined
             : excited
               ? { y: [0, -18, 0], scaleY: [1, 1.06, 0.94, 1], scaleX: [1, 0.95, 1.05, 1] }
-              : bouncing
-                ? {
-                    y: [0, -26, 0, -14, 0, -6, 0],
-                    scaleY: [1, 1.08, 0.88, 1.05, 0.93, 1.02, 1],
-                    scaleX: [1, 0.94, 1.1, 0.97, 1.06, 0.99, 1],
-                  }
-                : { y: [0, -5, 0], scaleY: [1, 1.025, 1], scaleX: [1, 0.985, 1] }
+              : { y: [0, -5, 0], scaleY: [1, 1.025, 1], scaleX: [1, 0.985, 1] }
         }
         transition={
-          excited
-            ? { duration: 0.55, ease: "easeOut" }
-            : bouncing
-              ? { duration: 1.05, ease: "easeOut" }
-              : loop(2.6)
+          excited ? { duration: 0.55, ease: "easeOut" } : loop(2.6)
         }
       >
         {/* waving arm (behind body) */}
@@ -246,16 +237,19 @@ export function Blob({
           </g>
         ) : (
           [78, 122].map((cx) => (
-            <motion.g
+            <g
               key={cx}
-              style={{ originX: `${cx}px`, originY: "98px" }}
-              animate={{ scaleY: blink ? 0.12 : 1 }}
-              transition={{ duration: 0.08 }}
+              style={{
+                transformBox: "view-box",
+                transformOrigin: `${cx}px 98px`,
+                transform: `scaleY(${blink ? 0.12 : 1})`,
+                transition: "transform 80ms ease-out",
+              }}
             >
               <circle cx={cx} cy="98" r="15" fill="#ffffff" />
               <motion.circle cx={cx} cy={sad ? 103 : 98} r="7" fill="#111114" style={{ x: sx, y: sy }} />
               <circle cx={cx + 3} cy={sad ? 99 : 94} r="2" fill="#ffffff" />
-            </motion.g>
+            </g>
           ))
         )}
 
@@ -286,6 +280,7 @@ export function Blob({
           />
         )}
       </motion.g>
+      </g>
 
       {/* little sparkles when poked */}
       <AnimatePresence>

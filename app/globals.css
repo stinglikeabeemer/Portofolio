@@ -49,6 +49,22 @@
   }
 }
 
+/* Mascot hop: three bounces that shrink, with squash and stretch (SVG user units) */
+@keyframes blob-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  16% { transform: translateY(-26px) scale(0.94, 1.08); }
+  32% { transform: translateY(0) scale(1.1, 0.88); }
+  50% { transform: translateY(-14px) scale(0.97, 1.05); }
+  66% { transform: translateY(0) scale(1.06, 0.93); }
+  83% { transform: translateY(-6px) scale(0.99, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.blob-hop {
+  transform-box: view-box;
+  transform-origin: 100px 174px;
+  animation: blob-hop 1.05s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

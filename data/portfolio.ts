@@ -845,7 +845,7 @@ export const portfolioData: {
       subtitle: "Distributed Big Data Pipeline & Model Benchmarking",
       category: "Academic Project",
       role: "Data Engineer & ML Analyst",
-      period: "Aug 2026 – Present",
+      period: "Aug 2026 – Dec 2026",
       icon: "data",
       accent: "emerald",
       focus: ["Big Data Processing", "Pipeline Engineering", "Hyperparameter Tuning", "Statistical Evaluation", "Explainable AI"],

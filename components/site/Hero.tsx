@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -16,6 +15,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { POP, POP_CYCLE, accentFor, ease } from "@/components/site/ui";
 import { Blob } from "@/components/site/Blob";
+import { WordRotator } from "@/components/site/WordRotator";
 
 const WORDS = [
   { text: "REST APIs", color: POP.blue },
@@ -38,14 +38,8 @@ function collectShots() {
 
 export function Hero() {
   const reduce = useReducedMotion();
-  const [word, setWord] = useState(0);
   const shots = collectShots();
 
-  useEffect(() => {
-    if (reduce) return;
-    const t = window.setInterval(() => setWord((w) => (w + 1) % WORDS.length), 2400);
-    return () => window.clearInterval(t);
-  }, [reduce]);
 
   // Mouse position drives a gentle parallax on the floating shapes.
   const mx = useMotionValue(0);
@@ -60,7 +54,6 @@ export function Hero() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
 
-  const current = WORDS[word];
 
   return (
     <section id="top" onMouseMove={onMove} className="relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
@@ -95,22 +88,9 @@ export function Hero() {
         >
           <Blob size={96} wave bounceEvery={[3000, 5000]} />
         </motion.div>
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink-2 shadow-[0_1px_2px_rgba(17,17,20,0.06)] ring-1 ring-line"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pop-mint opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-pop-mint" />
-          </span>
-          Open to backend internships · IPB University
-        </motion.span>
-
         <h1
           aria-label="Hi, I'm Galih."
-          className="mt-7 text-[clamp(3.2rem,12vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.055em] text-ink"
+          className="text-[clamp(3.2rem,12vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.055em] text-ink"
         >
           {["Hi,", "I'm", "Galih"].map((w, wi, all) => (
             <React.Fragment key={w}>
@@ -151,24 +131,9 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55, ease }}
-          className="mt-7 text-2xl font-bold tracking-[-0.02em] text-ink sm:text-4xl"
+          className="mt-7 text-2xl font-bold leading-[1.3] tracking-[-0.02em] text-ink sm:text-4xl"
         >
-          I build{" "}
-          <span className="relative inline-flex h-[1.3em] overflow-hidden align-bottom leading-[1.3]">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
-                key={current.text}
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: "-100%", opacity: 0 }}
-                transition={{ duration: 0.45, ease }}
-                className="whitespace-nowrap"
-                style={{ color: current.color }}
-              >
-                {current.text}
-              </motion.span>
-            </AnimatePresence>
-          </span>
+          I build <WordRotator words={WORDS} />
         </motion.p>
 
         <motion.p
