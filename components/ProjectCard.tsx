@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Layers, ArrowRight, Github, ExternalLink } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
+import { CardShots } from "@/components/CardShots";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -19,6 +20,9 @@ export function ProjectCard({
   index = 0,
   featured = false,
 }: ProjectCardProps) {
+  // Only interface screenshots go on the card; charts and diagrams stay in the detail gallery.
+  const coverShots = (project.gallery ?? []).filter((item) => item.kind !== "figure");
+
   return (
     <motion.article
       layout
@@ -41,22 +45,31 @@ export function ProjectCard({
       <div className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-emerald-400/40 rounded-bl-2xl pointer-events-none transition-colors group-hover:border-emerald-400 z-20" />
 
       <div className={featured ? "lg:grid lg:grid-cols-12 lg:items-center" : ""}>
-        {/* Preview Thumbnail Container (Clean Vector Diagram, Zero Badge Overlap) */}
-        <Link
-          href={`/projects/${project.id}`}
+        {/* Card cover: interface screenshots when the project has a gallery, otherwise the CRT cover art */}
+        <div
           className={
             featured
               ? "relative block aspect-[16/9] lg:aspect-auto lg:col-span-5 w-full overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-200/60 bg-[#0c0817] dark:border-emerald-500/20 lg:h-full"
               : "relative block aspect-[16/9] w-full overflow-hidden border-b border-slate-200/60 bg-[#0c0817] dark:border-emerald-500/20"
           }
         >
-          <Image
-            src={project.image}
-            alt={`${project.title} - ${project.subtitle}`}
-            fill
-            className="object-contain p-2.5 sm:p-4 transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        </Link>
+          {coverShots.length > 0 ? (
+            <CardShots
+              shots={coverShots}
+              title={project.title}
+              href={`/projects/${project.id}`}
+            />
+          ) : (
+            <Link href={`/projects/${project.id}`} className="absolute inset-0 block">
+              <Image
+                src={project.image}
+                alt={`${project.title} - ${project.subtitle}`}
+                fill
+                className="object-contain p-2.5 sm:p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </Link>
+          )}
+        </div>
 
         {/* Card Content Body */}
         <div

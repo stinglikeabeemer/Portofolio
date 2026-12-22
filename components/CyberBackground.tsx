@@ -284,7 +284,7 @@ export function CyberBackground() {
       />
 
       {/* 2. Smooth Gradient Transition from Julian Hero to Body */}
-      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#09060f] via-[#09060f]/60 to-transparent pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-slate-50 via-slate-50/60 to-transparent dark:from-[#09060f] dark:via-[#09060f]/60 pointer-events-none" />
 
       {/* 3. Deep Ethereal Ambient Glow Blooms */}
       <div className="absolute -top-10 left-1/4 h-[550px] w-[550px] rounded-full bg-emerald-500/10 blur-[160px] pointer-events-none" />

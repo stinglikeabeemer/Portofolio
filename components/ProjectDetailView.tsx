@@ -21,6 +21,7 @@ import {
 import { useTheme } from "next-themes";
 import { ProjectItem, portfolioData } from "@/data/portfolio";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
+import { ProjectGallery } from "@/components/ProjectGallery";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -40,6 +41,10 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
   const currentIndex = allProjects.findIndex((p) => p.id === project.id);
   const prevProject = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
   const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
+
+  // Main projects use a dark SVG cover; side projects may use a light raster figure instead.
+  const coverIsSvg = project.image.endsWith(".svg");
+  const coverFile = project.image.split("/").pop() ?? "architecture";
 
   const facts = [
     { icon: UserCheck, label: "Role", value: project.role },
@@ -109,7 +114,9 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
               className="lg:col-span-7"
             >
               <p className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-emerald-600 dark:text-emerald-400">
-                Case Study · {String(currentIndex + 1).padStart(2, "0")} / {String(allProjects.length).padStart(2, "0")}
+                {currentIndex === -1
+                  ? "Side Project · Case Study"
+                  : `Case Study · ${String(currentIndex + 1).padStart(2, "0")} / ${String(allProjects.length).padStart(2, "0")}`}
               </p>
 
               <TextGenerateEffect
@@ -208,10 +215,10 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
             </div>
             <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">
-              {project.id}/architecture.svg
+              {project.id}/{coverIsSvg ? "architecture.svg" : coverFile}
             </span>
           </div>
-          <div className="bg-[#0c0817] p-3 sm:p-6 md:p-10">
+          <div className={`${coverIsSvg ? "bg-[#0c0817]" : "bg-white"} p-3 sm:p-6 md:p-10`}>
             <div className="relative mx-auto aspect-[16/9] w-full max-w-4xl">
               <Image
                 src={project.image}
@@ -228,6 +235,13 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
             System &amp; architecture overview
           </figcaption>
         </motion.figure>
+
+        {/* ── DOCUMENTATION GALLERY ────────────────────────── */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-14 sm:mt-20">
+            <ProjectGallery items={project.gallery} projectTitle={project.title} />
+          </div>
+        )}
 
         {/* ── HIGHLIGHTS + STACK ───────────────────────────── */}
         <div className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-12 lg:gap-12">

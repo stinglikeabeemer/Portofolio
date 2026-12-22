@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { portfolioData } from "@/data/portfolio";
+import { portfolioData, findProjectById } from "@/data/portfolio";
 import { ProjectDetailView } from "@/components/ProjectDetailView";
 
 interface PageProps {
@@ -9,14 +9,15 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return portfolioData.projects.map((project) => ({
+  const sideWithDetail = portfolioData.sideProjects.filter((side) => side.detail);
+  return [...portfolioData.projects, ...sideWithDetail].map((project) => ({
     id: project.id,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const project = portfolioData.projects.find((p) => p.id === id);
+  const project = findProjectById(id);
 
   if (!project) {
     return {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const project = portfolioData.projects.find((p) => p.id === id);
+  const project = findProjectById(id);
 
   if (!project) {
     notFound();

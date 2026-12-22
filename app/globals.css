@@ -243,6 +243,15 @@
   animation: neonFlicker 5.5s infinite;
 }
 
+/* Day mode: the lights are steady and the neon becomes a soft printed glow */
+html:not(.dark) .neon-flicker {
+  animation: none;
+  text-shadow: 0 2px 0 rgba(154, 52, 18, 0.12), 0 8px 24px rgba(249, 115, 22, 0.25);
+}
+html:not(.dark) .light-flicker {
+  animation: none;
+}
+
 @keyframes lightFlicker {
   0%, 9%, 12%, 40%, 43%, 100% { opacity: 1; }
   10%, 41% { opacity: 0.35; }

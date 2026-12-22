@@ -43,6 +43,13 @@ export interface SkillCategory {
 
 export type ProjectTag = "backend" | "ai" | "fullstack";
 
+export interface GalleryItem {
+  src: string;
+  caption: string;
+  /** "screen" = app screenshot (default), "figure" = diagram / research chart */
+  kind?: "screen" | "figure";
+}
+
 export interface ProjectItem {
   id: string;
   tags: ProjectTag[];
@@ -60,6 +67,7 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   accentColor: string;
+  gallery?: GalleryItem[];
 }
 
 export interface SideProjectItem {
@@ -74,6 +82,15 @@ export interface SideProjectItem {
   focus: string[];
   tools: string[];
   highlights: string[];
+  /** Optional detail page (/projects/[id]) with a cover figure and documentation gallery. */
+  detail?: {
+    description: string;
+    /** Cover figure shown at the top of the detail page (e.g. the pipeline architecture). */
+    image: string;
+    accentColor: string;
+    githubUrl?: string;
+    gallery: GalleryItem[];
+  };
 }
 
 export interface ExperienceItem {
@@ -278,6 +295,62 @@ export const portfolioData: {
       image: "/images/projects/medigo.svg",
       githubUrl: "https://github.com/misaelfpd/medigo",
       accentColor: "from-violet-600/30 via-indigo-600/20 to-cyan-500/20",
+      gallery: [
+        {
+          src: "/images/projects/medigo/01-landing.jpg",
+          caption:
+            "Landing page of MediGo, a platform for finding nearby healthcare facilities.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/02-cari-faskes.jpg",
+          caption:
+            "Facility search with rating-sorted recommendations, type and BPJS filters, and distance from the user.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/03-detail-faskes.jpg",
+          caption:
+            "Facility detail with rating summary, reviews, contact information and an embedded map.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/04-peta-faskes.jpg",
+          caption:
+            "Interactive map of facilities within a GPS radius, synced with the side list.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/05-medibot-ai.jpg",
+          caption:
+            "MediBot AI assistant that suggests the right clinic or department from the symptoms a user describes.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/06-forum-diskusi.jpg",
+          caption:
+            "Health discussion forum with categories, facility tags, replies and upvotes.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/07-login.jpg",
+          caption:
+            "User sign-in; the web front end obtains its session token from the backend API.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/08-admin-dashboard.jpg",
+          caption:
+            "Admin dashboard with user, facility and forum statistics, user growth and an activity log.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/medigo/09-admin-faskes.jpg",
+          caption:
+            "Admin directory of 3,000+ healthcare facilities with class and BPJS filters, ratings and edit actions.",
+          kind: "screen",
+        },
+      ],
     },
     {
       id: "nalarruang",
@@ -315,6 +388,62 @@ export const portfolioData: {
       image: "/images/projects/nalarruang.svg",
       githubUrl: "https://github.com/farrelzaki/NalarRuang",
       accentColor: "from-cyan-600/30 via-sky-600/20 to-amber-500/20",
+      gallery: [
+        {
+          src: "/images/projects/nalarruang/01-landing.jpg",
+          caption:
+            "Landing page of NalarRuang, a WebGIS for finding liveable residential areas in Jabodetabek.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/02-persona.jpg",
+          caption:
+            "Lifestyle personas (Commuter, Driver, Social & Vibe, Zen and more) that drive area scoring.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/03-fitur-utama.jpg",
+          caption:
+            "Core features: requirement search, smart point inspector and commute simulator.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/04-point-inspector.jpg",
+          caption:
+            "Point inspector: click any spot to get a 0-3 star score per persona, computed with PostGIS spatial queries.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/05-top3-rekomendasi.jpg",
+          caption:
+            "Free-text requirement search returning the Top 3 matching areas with a match percentage.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/06-detail-kawasan.jpg",
+          caption:
+            "Area detail with village boundary, persona fit and nearby KRL stations.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/07-layer-risiko-banjir.jpg",
+          caption:
+            "Spatial layers on a MapLibre map: InaRISK flood-risk zones, BNPB 2020 flood extent and KRL lines.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/08-uji-lahan.jpg",
+          caption:
+            "Site Test (Uji Lahan): draw a plot on the map and get an auto-generated apartment layout with perimeter blocks, central parking and green space.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/nalarruang/09-uji-lahan-3d.jpg",
+          caption:
+            "Site Test capacity estimate (10,260 units across 20 floors, lift cores and density) with a 3D preview of the apartment massing.",
+          kind: "screen",
+        },
+      ],
     },
     {
       id: "agrivision",
@@ -347,6 +476,68 @@ export const portfolioData: {
       image: "/images/projects/agrivision.svg",
       githubUrl: "https://github.com/Argy1/AgriVision",
       accentColor: "from-emerald-600/30 via-teal-600/20 to-cyan-500/20",
+      gallery: [
+        {
+          src: "/images/projects/agrivision/01-landing.jpg",
+          caption:
+            "Landing page: farmers see the three-step flow (photo → AI check → treatment advice) before signing up.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/02-unggah-foto.jpg",
+          caption:
+            "Upload a single tomato-leaf photo per zone. A gate model rejects non-tomato images before diagnosis runs.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/03-hasil-diagnosis.jpg",
+          caption:
+            "Diagnosis result served by the FastAPI service: disease class, confidence, severity, affected leaf area and VARI health score, plus rule-based treatment advice.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/04-dashboard.jpg",
+          caption:
+            "Dashboard summarising monitored zones, weekly diagnoses and the 30-day plant-health trend.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/05-monitoring.jpg",
+          caption:
+            "Per-zone health trend and ranking, aggregated by a PL/pgSQL trigger into daily zone-health records.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/06-analitik.jpg",
+          caption:
+            "Analytics: most frequent diseases and the weekly severity trend over the last eight weeks.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/07-riwayat.jpg",
+          caption:
+            "Diagnosis history with zone and severity filters, protected per user by Row-Level Security.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/agrivision/10-arsitektur-sistem.png",
+          caption:
+            "System architecture: Next.js and Flutter clients, Supabase (Auth, Storage, PostgreSQL RLS) and the FastAPI inference pipeline on Railway.",
+          kind: "figure",
+        },
+        {
+          src: "/images/projects/agrivision/11-akurasi-model.png",
+          caption:
+            "MobileNetV2 accuracy, lab-only vs combined training (3 seeds): field accuracy on Tomato-Village rises from 42.5% to 91.4%.",
+          kind: "figure",
+        },
+        {
+          src: "/images/projects/agrivision/12-matriks-konfusi.png",
+          caption:
+            "Confusion matrices on Tomato-Village field photos for the lab-only and combined training scenarios.",
+          kind: "figure",
+        },
+      ],
     },
     {
       id: "ba-yu",
@@ -380,6 +571,68 @@ export const portfolioData: {
       image: "/images/projects/bayu.svg",
       githubUrl: "https://github.com/Haitsam06/Ba-Yu",
       accentColor: "from-cyan-600/30 via-blue-600/20 to-indigo-500/20",
+      gallery: [
+        {
+          src: "/images/projects/bayu/01-landing.jpg",
+          caption:
+            "Landing page of Ba-Yu (Belajar Yuk), a note-sharing platform for students and verified experts.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/02-jelajahi-catatan.jpg",
+          caption:
+            "Public explore feed with tabs, search and expert recommendations, served by the MongoDB-backed posts API.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/03-detail-catatan.jpg",
+          caption:
+            "Note detail with subject, grade level, expert-review badge, likes and comments.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/04-login.jpg",
+          caption:
+            "Sign-in with email or Google OAuth (Socialite on web, Firebase Authentication on Android).",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/05-verifikasi-email.jpg",
+          caption:
+            "Email verification gate: unverified accounts are held here before reaching the app.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/06-beranda.jpg",
+          caption:
+            "Signed-in home feed with featured notes, subject filters and trending notes.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/07-editor-catatan.jpg",
+          caption:
+            "Rich-text note editor with blocks for images, video, code, math formulas and quotes.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/08-statistik-belajar.jpg",
+          caption:
+            "Learning statistics with daily target, study streak, activity chart and learning calendar.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/09-admin-dashboard.jpg",
+          caption:
+            "Admin workspace for expert certification review, platform metrics and data export.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/bayu/10-admin-pengguna.jpg",
+          caption:
+            "Admin user directory with note and follower counts, and expert role management.",
+          kind: "screen",
+        },
+      ],
     },
     {
       id: "qlc",
@@ -410,6 +663,80 @@ export const portfolioData: {
       image: "/images/projects/qlc.svg",
       githubUrl: "https://github.com/Haitsam06/QLC",
       accentColor: "from-amber-500/30 via-orange-600/20 to-violet-600/20",
+      gallery: [
+        {
+          src: "/images/projects/qlc/01-beranda.jpg",
+          caption:
+            "Public landing page of the Qur'anic Leadership Centre.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/02-pilar-karakter.jpg",
+          caption:
+            "Landing section presenting the five character pillars of the curriculum.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/03-kalender-agenda.jpg",
+          caption:
+            "Public event calendar, filled from the agenda API by visibility (public / partner).",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/04-login.jpg",
+          caption:
+            "Single sign-in portal that routes admins, teachers, parents and partners to their own dashboards.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/05-admin-siswa.jpg",
+          caption:
+            "Student management with search, status and program filters, linked to parent and program records.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/06-admin-guru.jpg",
+          caption:
+            "Teacher management backed by a paginated MongoDB regex search; each teacher gets a user account.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/07-admin-wali-murid.jpg",
+          caption:
+            "Parent (wali murid) management, creating the parent profile and login account together.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/08-admin-mitra.jpg",
+          caption:
+            "Partner institution management with MOU documents and active / inactive status.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/09-admin-agenda.jpg",
+          caption:
+            "Admin agenda calendar for creating events and choosing who can see them.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/10-admin-program.jpg",
+          caption:
+            "Program directory managed from the admin panel and shown on the landing page.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/11-wali-anak-saya.jpg",
+          caption:
+            "Parent view listing their enrolled children, programs and enrollment status.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/qlc/12-wali-pendaftaran.jpg",
+          caption:
+            "Four-step enrollment wizard where parents pick a program and register a child.",
+          kind: "screen",
+        },
+      ],
     },
     {
       id: "set-ais",
@@ -440,6 +767,74 @@ export const portfolioData: {
       image: "/images/projects/set-ais.svg",
       githubUrl: "https://github.com/galihpradityo/set-alumni-information-system",
       accentColor: "from-emerald-600/30 via-teal-600/20 to-cyan-500/20",
+      gallery: [
+        {
+          src: "/images/projects/set-ais/01-beranda.jpg",
+          caption:
+            "Public landing page introducing the alumni network of the Software Engineering Technology program.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/02-direktori-alumni.jpg",
+          caption:
+            "Public alumni directory with category filters and search by name, role, company or skill.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/03-karir-mentoring.jpg",
+          caption:
+            "Career board where alumni post job openings and mentoring offers for students.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/04-warta-agenda.jpg",
+          caption:
+            "News and events feed managed by admins, with category labels and search.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/05-login.jpg",
+          caption:
+            "Alumni sign-in page; admins use a separate, rate-limited login.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/06-onboarding.jpg",
+          caption:
+            "Driver.js guided tour that walks new alumni through their dashboard on first login.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/07-dashboard-alumni.jpg",
+          caption:
+            "Alumni dashboard with profile-strength score and privacy controls for email and phone.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/08-edit-profil.jpg",
+          caption:
+            "Profile editor for photo, personal, academic and career information.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/09-admin-dashboard.jpg",
+          caption:
+            "Admin dashboard with alumni statistics, registration trend and recent activity.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/10-admin-kelola-alumni.jpg",
+          caption:
+            "Alumni management table with filters, account status, profile completeness and export.",
+          kind: "screen",
+        },
+        {
+          src: "/images/projects/set-ais/11-admin-activity-logs.jpg",
+          caption:
+            "Activity log that records logins and admin actions, exportable to CSV.",
+          kind: "screen",
+        },
+      ],
     },
   ],
 
@@ -460,6 +855,55 @@ export const portfolioData: {
         "Benchmarked LR, Decision Tree, Random Forest and GBT in Spark MLlib with a 72-config grid search, 5-fold CV, McNemar tests and bootstrap CIs — the tuned Decision Tree hit 0.990 ROC-AUC, training ~22× faster than Random Forest.",
         "Explained decisions with a depth-3 surrogate tree (98.3% fidelity), permutation importance and exact Shapley values, segmented customers with K-Means, and drafted a manuscript for the JIKO journal.",
       ],
+      detail: {
+        description:
+          "A Big Data course project on predicting e-commerce cart abandonment. I built a leakage-safe PySpark pipeline over 1 million rows, stored the data as Snappy Parquet, benchmarked six Spark MLlib models with statistical tests, and explained the champion Decision Tree with a surrogate tree, permutation importance and SHAP. The results were packaged into an interactive evaluation dashboard.",
+        image: "/images/projects/cart-abandonment/00-pipeline-arsitektur.jpg",
+        accentColor: "from-emerald-600/30 via-amber-500/20 to-cyan-500/20",
+        gallery: [
+          {
+            src: "/images/projects/cart-abandonment/01-dashboard-data-pipeline.jpg",
+            caption:
+              "Evaluation dashboard, data tab: 1M rows, Parquet saving 83.75% of storage, the split-before-fit pipeline steps and the stress-vs-abandonment trend.",
+            kind: "screen",
+          },
+          {
+            src: "/images/projects/cart-abandonment/02-dashboard-evaluasi-model.jpg",
+            caption:
+              "Evaluation dashboard, model tab: six Spark MLlib models compared with ROC-AUC, bootstrap 95% CIs, 5-fold CV and training time; the tuned Decision Tree reaches 0.9904.",
+            kind: "screen",
+          },
+          {
+            src: "/images/projects/cart-abandonment/03-dashboard-interpretabilitas.jpg",
+            caption:
+              "Evaluation dashboard, interpretability tab: a four-leaf surrogate tree (98.28% fidelity), a rule simulator and grouped permutation importance.",
+            kind: "screen",
+          },
+          {
+            src: "/images/projects/cart-abandonment/04-confusion-matrix.jpg",
+            caption:
+              "Confusion matrix of the tuned Decision Tree on 200,277 test users: 93.99% accuracy, 0.9399 weighted F1, 0.9904 ROC-AUC.",
+            kind: "figure",
+          },
+          {
+            src: "/images/projects/cart-abandonment/05-kurva-roc-pr.jpg",
+            caption: "ROC and precision-recall curves for all six models on the test set.",
+            kind: "figure",
+          },
+          {
+            src: "/images/projects/cart-abandonment/06-shap-summary.jpg",
+            caption:
+              "SHAP summary comparing the single tree with the Random Forest; impulse buying score and financial stress drive the predictions.",
+            kind: "figure",
+          },
+          {
+            src: "/images/projects/cart-abandonment/07-skalabilitas-pyspark.jpg",
+            caption:
+              "PySpark scalability benchmark: training time by data volume and CPU cores, and Apache Parquet versus CSV.",
+            kind: "figure",
+          },
+        ],
+      },
     },
     {
       id: "ar-app",
@@ -552,3 +996,34 @@ export const portfolioData: {
     },
   ],
 };
+
+/** Turns a side project that has a `detail` block into the shape the project detail page renders. */
+export function sideProjectAsProject(side: SideProjectItem): ProjectItem | null {
+  if (!side.detail) return null;
+  return {
+    id: side.id,
+    tags: [],
+    title: side.title,
+    subtitle: side.subtitle,
+    role: side.role,
+    period: side.period,
+    category: side.category,
+    featureHighlight: side.focus.join(", "),
+    shortDescription: side.highlights[0] ?? side.detail.description,
+    description: side.detail.description,
+    architectureHighlights: side.highlights,
+    techStack: side.tools,
+    image: side.detail.image,
+    githubUrl: side.detail.githubUrl,
+    accentColor: side.detail.accentColor,
+    gallery: side.detail.gallery,
+  };
+}
+
+/** Looks up a main project, or a side project that has its own detail page. */
+export function findProjectById(id: string): ProjectItem | undefined {
+  const main = portfolioData.projects.find((p) => p.id === id);
+  if (main) return main;
+  const side = portfolioData.sideProjects.find((p) => p.id === id);
+  return side ? sideProjectAsProject(side) ?? undefined : undefined;
+}

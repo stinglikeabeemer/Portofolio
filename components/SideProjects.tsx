@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Map as MapIcon, Box, Database, ChevronDown, Calendar } from "lucide-react";
+import Link from "next/link";
+import { Map as MapIcon, Box, Database, ChevronDown, Calendar, ArrowRight } from "lucide-react";
 import { portfolioData, SideProjectItem } from "@/data/portfolio";
 import { TextGenerateEffect } from "@/components/TextGenerateEffect";
+import { CardShots } from "@/components/CardShots";
 
 const accentStyles = {
   cyan: {
@@ -48,6 +50,8 @@ function SideProjectCard({
   const style = accentStyles[project.accent];
   const Icon = icons[project.icon];
   const [firstHighlight, ...moreHighlights] = project.highlights;
+  const detailHref = project.detail ? `/projects/${project.id}` : null;
+  const coverShots = (project.detail?.gallery ?? []).filter((item) => item.kind !== "figure");
 
   return (
     <motion.article
@@ -59,6 +63,17 @@ function SideProjectCard({
     >
       {/* Thin accent strip marks the card without competing with the main project cards */}
       <div className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${style.bar}`} />
+
+      {/* Screenshot cover for side projects that have their own detail page */}
+      {detailHref && coverShots.length > 0 && (
+        <div className="relative -mx-5 -mt-5 mb-5 aspect-[16/10] overflow-hidden border-b border-slate-200/70 bg-[#0c0817] sm:-mx-6 sm:-mt-6 dark:border-white/10">
+          <CardShots
+            shots={coverShots}
+            title={project.title}
+            href={detailHref}
+          />
+        </div>
+      )}
 
       {/* Header: icon, title, period */}
       <div className="flex items-start gap-3.5">
@@ -134,6 +149,15 @@ function SideProjectCard({
             </span>
           ))}
         </div>
+        {detailHref && (
+          <Link
+            href={detailHref}
+            className={`group/btn mt-4 inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold transition-colors ${style.link}`}
+          >
+            View details &amp; documentation
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+          </Link>
+        )}
       </div>
     </motion.article>
   );
@@ -172,7 +196,7 @@ export function SideProjects() {
       </motion.div>
 
       <div
-        className={`mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 ${sideProjects.length >= 3 ? "lg:grid-cols-3" : ""}`}
+        className={`mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-2 ${sideProjects.length >= 3 ? "lg:grid-cols-3" : ""}`}
       >
         {sideProjects.map((project, idx) => {
           // On 2-column (tablet) layouts, stretch an odd last card so the grid never leaves a gap

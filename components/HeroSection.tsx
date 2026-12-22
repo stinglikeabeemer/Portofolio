@@ -49,14 +49,14 @@ export function HeroSection() {
         <div className="flex items-center gap-6 sm:gap-10 md:gap-12">
           <a href="#hero" className="group flex items-center" aria-label="Home">
             <svg
-              className="h-8 w-8 text-white transition-transform group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="h-8 w-8 text-slate-900 transition-transform group-hover:scale-105 dark:text-white dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               viewBox="0 0 32 32"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
                 d="M16 4L28 26H22L16 14.5L10 26H4L16 4Z"
-                fill="white"
+                fill="currentColor"
               />
               <polygon points="16,19 13,25 19,25" fill="#FB923C" />
             </svg>
@@ -74,7 +74,7 @@ export function HeroSection() {
                   key={item.label}
                   href={item.href}
                   onMouseEnter={() => setHoveredHeroTab(item.label)}
-                  className="relative group py-1.5 text-sm md:text-base font-semibold tracking-wide text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] hover:text-emerald-300 transition-colors flex items-center justify-center"
+                  className="relative group py-1.5 text-sm md:text-base font-semibold tracking-wide text-slate-800 hover:text-emerald-600 dark:text-white dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] dark:hover:text-emerald-300 transition-colors flex items-center justify-center"
                 >
                   <span className="relative z-10">{item.label}</span>
 
@@ -82,7 +82,7 @@ export function HeroSection() {
                   {item.active && (
                     <motion.span
                       layoutId="heroActiveUnderline"
-                      className="absolute -bottom-1 left-0 right-0 h-[3px] bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,0.9)]"
+                      className="absolute -bottom-1 left-0 right-0 h-[3px] bg-slate-900 rounded-full dark:bg-white dark:shadow-[0_0_12px_rgba(255,255,255,0.9)]"
                     />
                   )}
 
@@ -102,27 +102,27 @@ export function HeroSection() {
 
         {/* Right: IPB University Badge and Theme Toggle */}
         <div className="flex items-center gap-4">
-          <div className="text-right hidden xs:block sm:block drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-            <p className="font-display text-[11px] sm:text-xs font-black tracking-[0.22em] text-white uppercase">
+          <div className="text-right hidden xs:block sm:block dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            <p className="font-display text-[11px] sm:text-xs font-black tracking-[0.22em] text-slate-900 dark:text-white uppercase">
               IPB UNIVERSITY
             </p>
-            <p className="font-mono text-[9px] sm:text-[10px] tracking-widest text-emerald-400 uppercase font-bold">
+            <p className="font-mono text-[9px] sm:text-[10px] tracking-widest text-emerald-600 dark:text-emerald-400 uppercase font-bold">
               SOFTWARE ENGINEERING
             </p>
           </div>
 
           {/* Thin divider between the campus label and the theme toggle */}
-          <span className="hidden sm:block h-8 w-px bg-white/30" aria-hidden="true" />
+          <span className="hidden sm:block h-8 w-px bg-slate-400/50 dark:bg-white/30" aria-hidden="true" />
 
           {/* Theme Toggle Button */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle Dark or Light Mode"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/40 bg-black/60 backdrop-blur-md text-emerald-300 hover:text-white hover:border-white/80 transition-all shadow-xl"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white/80 text-emerald-600 shadow-md backdrop-blur-md transition-all hover:border-emerald-500 dark:border-white/40 dark:bg-black/60 dark:text-emerald-300 dark:shadow-xl dark:hover:border-white/80 dark:hover:text-white"
           >
             <Sun className="hidden h-4 w-4 dark:block" />
-            <Moon className="block h-4 w-4 text-emerald-300 dark:hidden" />
+            <Moon className="block h-4 w-4 text-emerald-600 dark:hidden" />
           </button>
 
           {/* Mobile menu toggle (desktop links are inline) */}
@@ -131,7 +131,7 @@ export function HeroSection() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/40 bg-black/60 backdrop-blur-md text-white transition-all hover:border-white/80 shadow-xl"
+            className="flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white/80 text-slate-900 shadow-md backdrop-blur-md transition-all dark:border-white/40 dark:bg-black/60 dark:text-white dark:shadow-xl dark:hover:border-white/80"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -146,7 +146,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="absolute inset-x-4 top-full mt-3 origin-top rounded-2xl border border-white/15 bg-[#09060f]/95 p-2 shadow-2xl backdrop-blur-xl sm:hidden"
+              className="absolute inset-x-4 top-full mt-3 origin-top rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-[#09060f]/95 sm:hidden"
             >
               {navItems.map((item) => (
                 <a
@@ -154,14 +154,14 @@ export function HeroSection() {
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
-                    item.active ? "bg-emerald-500/15 text-emerald-300" : "text-white/90 hover:bg-white/5 hover:text-emerald-300"
+                    item.active ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "text-slate-800 hover:bg-slate-100 hover:text-emerald-600 dark:text-white/90 dark:hover:bg-white/5 dark:hover:text-emerald-300"
                   }`}
                 >
                   {item.label}
                   <ArrowRight className="h-4 w-4 opacity-50" />
                 </a>
               ))}
-              <p className="mt-1 border-t border-white/10 px-4 pb-2 pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-400">
+              <p className="mt-1 border-t border-slate-200 px-4 pb-2 pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-600 dark:border-white/10 dark:text-emerald-400">
                 IPB University · Software Engineering
               </p>
             </motion.nav>
@@ -176,7 +176,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
-          className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-black/50 px-3 py-1 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-300 backdrop-blur-md"
+          className="mb-4 sm:mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-white/70 px-3 py-1 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-700 backdrop-blur-md dark:border-emerald-400/40 dark:bg-black/50 dark:text-emerald-300"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -190,7 +190,7 @@ export function HeroSection() {
           text="GALIH"
           as="h1"
           delay={0.1}
-          className="neon-flicker font-pixel text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-normal tracking-wide text-orange-100 uppercase leading-[0.8]"
+          className="neon-flicker font-pixel text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-normal tracking-wide text-orange-600 dark:text-orange-100 uppercase leading-[0.8]"
         />
 
         {/* Subtitle: RADEN MAS GALIH PRADITYO */}
@@ -198,7 +198,7 @@ export function HeroSection() {
           text="Raden Mas Galih Pradityo"
           as="p"
           delay={0.25}
-          className="mt-3 font-pixel text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-[0.12em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+          className="mt-3 font-pixel text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-[0.12em] text-slate-900 dark:text-white dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
         />
 
         {/* Specialist Tag */}
@@ -206,7 +206,7 @@ export function HeroSection() {
           text="Backend & API Architecture Specialist"
           as="p"
           delay={0.4}
-          className="mt-1 font-mono text-xs sm:text-sm md:text-base font-bold tracking-widest text-emerald-300 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+          className="mt-1 font-mono text-xs sm:text-sm md:text-base font-bold tracking-widest text-emerald-600 uppercase dark:text-emerald-300 dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
         />
 
         {/* Narrative Bio Paragraph */}
@@ -214,7 +214,7 @@ export function HeroSection() {
           text="Fifth-semester Software Engineering student at IPB University (GPA 3.80/4.00) focused on backend development, API design and database modeling."
           as="p"
           delay={0.55}
-          className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-white font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
+          className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-slate-700 font-normal dark:text-white dark:drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]"
         />
 
         {/* Primary Calls to Action */}
@@ -233,7 +233,7 @@ export function HeroSection() {
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/40 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-300"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/70 px-5 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base font-semibold text-slate-900 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-emerald-500 hover:text-emerald-600 dark:border-white/40 dark:bg-black/40 dark:text-white dark:hover:border-emerald-300 dark:hover:text-emerald-300"
           >
             <Mail className="h-4 w-4" />
             Get in Touch
@@ -244,12 +244,12 @@ export function HeroSection() {
       {/* BOTTOM BAR (Watermarks on Left) */}
       <div className="relative z-30 flex items-center justify-between px-4 sm:px-10 lg:px-16 pb-6 sm:pb-10">
         {/* Left Watermark / Handle */}
-        <div className="flex items-center gap-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        <div className="flex items-center gap-3 dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
           <a
             href={personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs sm:text-sm text-white/90 hover:text-emerald-300 transition-colors tracking-wide"
+            className="font-mono text-xs sm:text-sm text-slate-700 hover:text-emerald-600 dark:text-white/90 dark:hover:text-emerald-300 transition-colors tracking-wide"
           >
             linkedin.com/in/galihpradityo
           </a>
@@ -259,7 +259,7 @@ export function HeroSection() {
         <a
           href="#about"
           aria-label="Scroll to About section"
-          className="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] transition-colors hover:text-emerald-300"
+          className="hidden sm:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-600 transition-colors hover:text-emerald-600 dark:text-white/80 dark:drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] dark:hover:text-emerald-300"
         >
           Scroll
           <ChevronDown className="h-4 w-4 animate-bounce" />
