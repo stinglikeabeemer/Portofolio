@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <defs>
-    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7C3AED"/>
-      <stop offset="50%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="url(#iconGrad)"/>
-  <path d="M10 11L15 16L10 21" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M17 21H22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="25" cy="7" r="2.5" fill="#34D399"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#ffffff" stroke="#e8e8ec"/>
+  <path transform="translate(3.467 20.779) scale(0.02828 -0.02828)" fill="#111114" d="M323 -220Q260 -220 206.0 -199.0Q152 -178 113.5 -140.5Q75 -103 58 -52L197 -3Q208 -41 242.0 -63.0Q276 -85 323 -85Q360 -85 387.0 -71.5Q414 -58 428.5 -32.0Q443 -6 443 29V154L472 118Q444 72 400.0 49.5Q356 27 297 27Q221 27 161.0 61.5Q101 96 67.0 156.5Q33 217 33 294Q33 371 67.0 430.5Q101 490 160.0 524.0Q219 558 294 558Q353 558 397.0 534.5Q441 511 472 463L453 427V546H593V29Q593 -43 558.0 -99.5Q523 -156 462.5 -188.0Q402 -220 323 -220ZM318 163Q356 163 384.0 179.0Q412 195 427.5 224.0Q443 253 443 292Q443 331 427.0 360.5Q411 390 383.0 406.5Q355 423 318 423Q280 423 250.5 406.5Q221 390 204.5 360.5Q188 331 188 292Q188 254 204.5 225.0Q221 196 250.5 179.5Q280 163 318 163Z"/>
+  <circle cx="24.44" cy="17.58" r="3.2" fill="#2f6bff"/>
 </svg>
-

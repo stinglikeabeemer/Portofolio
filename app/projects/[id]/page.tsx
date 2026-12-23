@@ -21,12 +21,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project) {
     return {
-      title: "Project Not Found | Raden Mas Galih Pradityo",
+      title: { absolute: "Galih" },
     };
   }
 
   return {
-    title: `${project.title} — System Architecture & Details | Raden Mas Galih Pradityo`,
+    title: project.title,
     description: project.description,
   };
 }
