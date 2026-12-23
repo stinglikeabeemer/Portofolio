@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  // Tab title is just "Galih"; pages add their own name in front, e.g. "MediGo — Galih".
-  title: { default: "Galih", template: "%s — Galih" },
+  // Tab titles: "Portfolio - Galih" on the home page, "<page> - Galih" elsewhere (e.g. "MediGo - Galih").
+  title: { default: "Portfolio - Galih", template: "%s - Galih" },
   description: portfolioData.personal.role,
   keywords: [
     "Raden Mas Galih Pradityo",

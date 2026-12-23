@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project) {
     return {
-      title: { absolute: "Galih" },
+      title: "Page Not Found",
     };
   }
 
